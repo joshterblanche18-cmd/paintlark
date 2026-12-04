@@ -8,7 +8,7 @@ Last updated: 5 December 2026 (session 1, stopped part-way on Josh's word: "save
 The site works and is live, but three flaws were found in its pictures: a straight line in the floor in the middle of the room, patches on the front door, and paint tins with the name cut off. **They are fixed in `render/scenes.js`, but the new pictures are only partly made.** The site, the live preview and the ads still show the OLD pictures.
 
 The new ones already made are in `render/out/` on this computer (not in git). 49 of 73 are there. The 24 missing ones are all room pictures. To finish, in Git Bash in this folder:
-1. `npm run render` makes only the missing ones, about 15 minutes. Run it in the background.
+1. `bash render/all.sh` (the same as `npm run render`) makes only the missing ones, about 15 minutes. Run it in the background.
 2. Only when all 73 are there: `npm run images`, `npm run build`, `npm run brand`. **Not before:** `npm run images` empties `site/img/` first, so a half set would leave holes in the site.
 3. Look at the room (wide and tall, day and night), the front door, the deck and the tins. The plants moved a little, so check that the words are still easy to read.
 4. `npx playwright test`, then `npm run deploy:preview`, then test the live copy.
