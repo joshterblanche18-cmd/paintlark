@@ -38,6 +38,16 @@ So:
 - **The quality:** finished, professional ads, not screenshots with text on top. Smooth motion, text that reads easily on a phone, and a first second that works with the sound off. A few excellent ads are better than many average ones.
 - **The skills:** read `website-creation`. Also look at `scroll-craft:scroll-craft`, `example-skills:frontend-design` and `example-skills:canvas-design`. Where a skill clashes with Josh's rules, his rules win.
 
+### Added later the same night (Josh, in the Bennett chat). None of this is started
+- **A narrator on two videos:** "we need to work on the videos maybe 2 with ai voice narrrator". Read as: put an AI voice on the two videos that exist. Told to Josh: a natural South African accent; samples of a few voices reading the same script FIRST; nothing goes on a video until he picks one; the words stay on screen. Check that the voice may be used in paid ads and whether Meta wants AI voices labelled. Ask before paying for a voice. First scripts (he hasn't approved or changed them):
+  - Video 1: "This website paints itself. Tap a colour, and everything changes. What could yours do? We're Tarnfield. We build one-page websites for South African businesses, and we set them up for you. Message us on WhatsApp."
+  - Video 2: "Your customer taps a few answers, and the WhatsApp message writes itself. You get a quote request you can actually answer. One-page websites, set up for you, by Tarnfield. Message us on WhatsApp."
+- **Two extra videos, much more creative:** "Let's be out of the box. We want to be more creative: flipping through the sides, maybe, and then maybe a big pink roller painting over the entire screen, and then Tanfield pops out with the WhatsApp and whatnot." He wants to see rough versions before the finished ones. Ideas told to him:
+  1. The big pink roller (his idea): website screens whip past, stop dead on one, a huge pink roller paints over the whole screen, and Tarnfield pops out of the paint with the offer and WhatsApp. "The sides" was read as different websites. They must be our own made-up designs (for example a bakery, a gym, a salon).
+  2. Peeling off the old website: an ugly, made-up old site flakes like old paint, a scraper peels it off in strips, a bright new site is underneath, then Tarnfield, the offer and WhatsApp.
+- **A realistic phone in every ad, pictures and videos:** "let's change the phone-looking thing on the drawings or the advertisements to a real iPhone". Told to him: a realistic iPhone-style phone (thin even edges, metal frame, pill camera cut-out, status bar, side buttons, reflections, proper shadow), without the Apple logo or the word "iPhone". The bright colours behind it stay.
+- **Faults seen while checking the first ads** (not Josh's words): no offer anywhere; the last card of the videos has only the web address, so add "Message us on WhatsApp"; the phone in the tall version of video 1 is small, with a lot of empty colour below (the bottom 35% must stay free of words); the "fresh coat" headline is hard to read where the paint edge cuts through "coat".
+
 ## c. What Josh still has to decide
 | Choice | What we know |
 |---|---|
