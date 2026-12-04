@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "paintlark-site", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs", "4694"], "port": 4694 }
+  ]
+}

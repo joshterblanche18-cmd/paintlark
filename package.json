@@ -1,0 +1,30 @@
+{
+  "name": "paintlark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A sample website for a made-up painting company, and the Tarnfield ads made from it. Node is used only for tests and build scripts; the site itself is plain HTML, CSS and JavaScript.",
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "brand": "node scripts/brand.mjs",
+    "render": "bash render/all.sh",
+    "ads": "node ads/make.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs 4694",
+    "test": "playwright test",
+    "scan": "node scripts/scan-secrets.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "deploy:preview": "node scripts/scan-secrets.mjs && node scripts/build-preview.mjs && node scripts/scan-secrets.mjs .preview-dist && wrangler pages deploy .preview-dist --project-name paintlark --branch preview --commit-dirty=true"
+  },
+  "devDependencies": {
+    "@fontsource/gabarito": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/schibsted-grotesk": "^5.3.0",
+    "@playwright/test": "1.64.1",
+    "sharp": "^0.34.5",
+    "three": "0.170.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.7.8",
+    "wrangler": "4.152.0"
+  }
+}

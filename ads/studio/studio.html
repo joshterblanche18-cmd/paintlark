@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ad studio</title>
+<style>
+@font-face { font-family: SG; font-weight: 700; src: url(/__ads/schibsted-grotesk-latin-700-normal.woff2); }
+@font-face { font-family: SG; font-weight: 900; src: url(/__ads/schibsted-grotesk-latin-900-normal.woff2); }
+* { box-sizing: border-box; margin: 0; } html, body { background: #fff; overflow: clip; height: 100%; }
+#ad { position: relative; overflow: clip; width: 100vw; height: 100vh; font-family: SG, sans-serif; background: #fff; --c: #cf3d17; }
+.fill { position: absolute; inset: 0; }
+#under { background: #fff; color: #111; } #coat { background: var(--c); color: #fff; }
+.say { position: absolute; left: var(--x); right: var(--x); top: var(--top); font-weight: 900; font-size: var(--fs); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.say small { display: block; font-size: .42em; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; margin-top: .55em; text-wrap: balance; }
+.note { position: absolute; left: var(--x); right: var(--x); font-weight: 700; font-size: 25px; line-height: 1.25; letter-spacing: -.005em; } .note svg { height: 38px; vertical-align: -9px; margin-right: 12px; }
+#roller { position: absolute; left: 0; top: 0; visibility: hidden; transform-origin: 50% 18%; filter: drop-shadow(22px 30px 22px rgb(0 0 0 / .3)); }
+.phone { position: absolute; background: #0c0c0c; border-radius: 74px; padding: 15px; box-shadow: 0 40px 90px rgb(0 0 0 / .38), 0 0 0 2px rgb(255 255 255 / .16) inset; transform-origin: 50% 50%; }
+.phone > div { position: relative; overflow: hidden; border-radius: 60px; background: #fff; width: 100%; height: 100%; }
+.laptop { position: absolute; } .laptop .lid { background: #0c0c0c; border-radius: 26px 26px 0 0; padding: 18px 18px 22px; box-shadow: 0 36px 90px rgb(0 0 0 / .35); } .laptop .lid > div { position: relative; overflow: hidden; border-radius: 10px; background: #fff; }
+.laptop .base { height: 26px; margin: 0 -62px; border-radius: 4px 4px 26px 26px; background: linear-gradient(#d9dbde, #9b9ea3); position: relative; } .laptop .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 190px; height: 10px; margin-left: -95px; border-radius: 0 0 12px 12px; background: #8a8d92; }
+iframe { border: 0; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; }
+#tap { position: absolute; width: 92px; height: 92px; margin: -46px; border-radius: 50%; background: rgb(0 0 0 / .26); border: 6px solid #fff; box-shadow: 0 8px 26px rgb(0 0 0 / .4); opacity: 0; }
+#bubble { position: absolute; background: #d9fdd3; color: #111; border-radius: 34px 8px 34px 34px; padding: 30px 36px; font: 600 var(--bs, 36px)/1.36 "Instrument Sans", sans-serif; white-space: pre-wrap; box-shadow: 0 26px 60px rgb(0 0 0 / .34); opacity: 0; }
+#end { background: #100d0a; color: #f5f5f7; opacity: 0; } #end .in { position: absolute; left: var(--x); right: var(--x); top: var(--endtop); }
+#end svg { display: block; height: 170px; margin-left: -8px; } #end h2 { font-weight: 900; font-size: var(--efs); line-height: .97; letter-spacing: -.035em; margin-top: 44px; text-wrap: balance; } #end p { font-weight: 700; font-size: 40px; line-height: 1.3; margin-top: 34px; color: #cfcac4; } #end p b { color: #f2c230; }
+.brand { position: absolute; display: flex; align-items: center; gap: 16px; font-weight: 900; font-size: 44px; letter-spacing: -.03em; } .brand svg { height: 58px; }
+</style>
+<style>@font-face { font-family: "Instrument Sans"; font-weight: 600; src: url(/fonts/instrument-sans-latin-600-normal.woff2); }</style></head>
+<body><div id="ad"></div><script type="module" src="/__ads/studio.js"></script></body></html>

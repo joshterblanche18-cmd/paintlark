@@ -1,0 +1,10 @@
+node_modules/
+.preview-dist/
+.wrangler/
+test-results/
+playwright-report/
+docs/shots/
+.env*
+render/out/
+render/clean/
+ads/check/
