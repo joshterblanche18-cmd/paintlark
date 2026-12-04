@@ -150,7 +150,7 @@ test.describe("the roller", () => {
     test.setTimeout(120000); const phone = page.viewportSize().width < 700, lum = x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
     for (const night of [false, true]) {
       const ctx = await browser.newContext({ reducedMotion: "reduce" }), p = await ctx.newPage(); if (night) await p.addInitScript(k => localStorage.setItem(k, "dark"), K.business.themeKey);
-      for (const [width, height] of phone ? [[390, 844], [360, 640], [768, 1024]] : [[1440, 900], [1100, 768], [1920, 1080]]) { await p.setViewportSize({ width, height }); for (const c of K.colours) {
+      for (const [width, height] of phone ? [[390, 844], [390, 664], [360, 640], [320, 568], [768, 1024]] : [[1440, 900], [1100, 768], [1920, 1080]]) { await p.setViewportSize({ width, height }); for (const c of K.colours) {
         await p.goto(baseURL + "/?colour=" + c.id); await expect.poll(() => p.evaluate(() => { const i = document.querySelector(".coat img"); return i.complete && i.currentSrc; })).toContain("-" + c.id); await p.waitForTimeout(350);
         const boxes = await p.evaluate(() => [...document.querySelectorAll(".coat h1, .coat .lede")].flatMap(e => { const need = e.matches("h1") ? 3 : 4.5, r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].filter(b => b.width > 4).map(b => ({ x: b.x, y: b.y, width: b.width, height: b.height, need })); }));
         await p.addStyleTag({ content: ".copy h1, .copy p { color: transparent !important; transition: none !important; }" }); expect(boxes.length).toBeGreaterThan(3);

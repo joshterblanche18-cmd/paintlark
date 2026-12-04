@@ -33,6 +33,7 @@ for (const page of readdirSync(out).filter(f => f.endsWith(".html") && f !== "40
 }
 
 writeFileSync(out + "robots.txt", "User-agent: *\nDisallow: /\n");
-writeFileSync(out + "_headers", readFileSync(out + "_headers", "utf8") +
-  "\n# Preview only: hidden from search engines, and never a stale copy on a phone.\n/*\n  X-Robots-Tag: noindex, nofollow\n/\n  Cache-Control: no-store\n");
+// Hidden from search engines, and never a stale copy on a phone. There may be only one /* block: on
+// Cloudflare a second one replaces the first, and the security headers would be lost.
+writeFileSync(out + "_headers", readFileSync(out + "_headers", "utf8").replace("/*", "/*\n  X-Robots-Tag: noindex, nofollow") + "\n/\n  Cache-Control: no-store\n");
 console.log(`Built .preview-dist/ for ${ORIGIN} (${stamp})`);

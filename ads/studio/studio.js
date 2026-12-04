@@ -50,7 +50,7 @@ const brand = (x, y, c = "#fff", m = "#fff") => el(`<div class="brand" style="le
 const ADS = {
   // 1. VIDEO: the website paints itself, and so does the whole ad
   "1-paints-itself": () => {
-    const L = { story: [(W - 450) / 2, 548, 450, 662], feed: [(W - 520) / 2, 312, 520, 700], square: [W - 530, 60, 470, 800] }[F];
+    const L = { story: [(W - 450) / 2, 548, 450, 670], feed: [(W - 520) / 2, 312, 520, 700], square: [W - 530, 60, 470, 800] }[F];
     const says = ["This website paints itself.", "Tap a colour. It all changes.", "What could yours do?"].map(s => both(`<div class="say">${s}</div>`));
     const ph = phone(L[0], L[1], L[2], L[3], "/"); tapEl(); const end = ending("Websites for local businesses.", "By Tarnfield, a two-person studio.<br><b>tarnfieldstudio.com</b>");
     kicker() || both(`<p class="note" style="bottom:42px;text-align:center">${MADE}</p>`);

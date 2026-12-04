@@ -18,7 +18,7 @@ Video, 14 seconds. Start with this one. It stops the scroll.
 | Main text for Reels (short) | A website that paints itself. Want one? |
 | Headline | Websites people remember |
 | Description | By a two-person studio |
-| Files |  |
+| Files | `final/1-paints-itself-feed-4x5.mp4`<br>`final/1-paints-itself-story-reel-9x16.mp4` |
 
 ## 2. The quote writes itself
 Video, 13 seconds. For trades who are tired of one-line messages.
@@ -29,7 +29,7 @@ Video, 13 seconds. For trades who are tired of one-line messages.
 | Main text for Reels (short) | Better quote requests, from your website. |
 | Headline | Get the details first |
 | Description | Quote requests on WhatsApp |
-| Files |  |
+| Files | `final/2-quote-writes-itself-feed-4x5.mp4`<br>`final/2-quote-writes-itself-story-reel-9x16.mp4` |
 
 ## 3. A fresh coat
 Picture. For owners who already have an old website.
@@ -40,7 +40,7 @@ Picture. For owners who already have an old website.
 | Main text for Reels (short) | Is your old website starting to peel? |
 | Headline | Give it a fresh coat |
 | Description | A new look for an old website |
-| Files |  |
+| Files | `final/3-fresh-coat-feed-4x5.jpg`<br>`final/3-fresh-coat-square-1x1.jpg`<br>`final/3-fresh-coat-story-reel-9x16.jpg` |
 
 ## 4. On their phones
 Picture. The plain one. Good for people who don't have a website yet.
@@ -51,7 +51,7 @@ Picture. The plain one. Good for people who don't have a website yet.
 | Main text for Reels (short) | Websites made for the phone first. |
 | Headline | Made for phones first |
 | Description | Websites for local businesses |
-| Files |  |
+| Files | `final/4-on-their-phone-feed-4x5.jpg`<br>`final/4-on-their-phone-square-1x1.jpg`<br>`final/4-on-their-phone-story-reel-9x16.jpg` |
 
 ## 5. Local
 Picture. ONLY for an ad set shown around Port Elizabeth. Switch it off anywhere else.
@@ -62,6 +62,6 @@ Picture. ONLY for an ad set shown around Port Elizabeth. Switch it off anywhere 
 | Main text for Reels (short) | Need a website in PE? Message Josh. |
 | Headline | Your local website people |
 | Description | Based in Port Elizabeth |
-| Files |  |
+| Files | `final/5-local-feed-4x5.jpg`<br>`final/5-local-square-1x1.jpg`<br>`final/5-local-story-reel-9x16.jpg` |
 
 Which file goes where: **feed-4x5** for Facebook and Instagram feeds, **story-reel-9x16** for Stories and Reels, **square-1x1** for any spot that asks for a square.
