@@ -33,26 +33,28 @@ function canvasTex(w, h, draw, rx = 1, ry = 1) {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t;
 }
-function boards(g, w, h, { base = [196, 158, 112], n = 9, spread = 18, gap = "rgba(60,38,18,.75)", vertical = false } = {}) {
+// Wooden boards that repeat without a seam: every board that runs off one side comes back in on the other.
+// Uses its own random numbers, so changing the wood never moves the plants. long: no joins along a board.
+function boards(g, w, h, { base = [196, 158, 112], n = 9, spread = 18, gap = "rgba(60,38,18,.75)", vertical = false, long = false } = {}) {
+  let q = n * 7919 + Math.round(base[0] * 31 + base[2]); const rn = () => { q = (q * 16807) % 2147483647; return (q - 1) / 2147483646; }, R = (a, b) => a + (b - a) * rn(); for (let i = 0; i < 9; i++) rn();
   if (vertical) { g.translate(w, 0); g.rotate(Math.PI / 2); [w, h] = [h, w]; }
   const bh = h / n;
   for (let i = 0; i < n; i++) {
-    let x = -R(0, w * 0.5);
-    while (x < w) {
-      const len = R(w * 0.45, w * 0.8), k = R(-spread, spread);
-      g.fillStyle = `rgb(${base.map((c, j) => c + k * (1 - j * 0.12)).join(",")})`; g.fillRect(x, i * bh, len, bh);
-      g.save(); g.beginPath(); g.rect(x, i * bh, len, bh); g.clip();
-      for (let l = 0; l < 26; l++) {
-        const y0 = i * bh + R(0, bh), a = R(0.02, 0.1);
-        g.strokeStyle = `rgba(92,58,26,${a})`; g.lineWidth = R(0.6, 2.4); g.beginPath(); g.moveTo(x, y0);
-        const p = R(0, 6), am = R(0.5, 5); for (let q = 0; q <= len; q += 24) g.lineTo(x + q, y0 + Math.sin(q / R(150, 170) + p) * am); g.stroke();
+    const cut = R(0.36, 0.64), lens = long ? [w] : [w * cut, w * (1 - cut)]; let x = long ? 0 : (i * 0.382 + R(0, 0.12)) % 1 * w;
+    for (const len of lens) {
+      const k = R(-spread, spread), grain = Array.from({ length: 26 }, () => ({ y: R(0, bh), a: R(0.02, 0.1), t: R(0.6, 2.4), p: R(0, 6), m: R(0.5, 5), f: 1 + (rn() * 3 | 0) }));
+      for (const X of [x, x - w]) {
+        g.fillStyle = `rgb(${base.map((c, j) => c + k * (1 - j * 0.12)).join(",")})`; g.fillRect(X, i * bh, len, bh);
+        g.save(); g.beginPath(); g.rect(X, i * bh, len, bh); g.clip();
+        for (const l of grain) { g.strokeStyle = `rgba(92,58,26,${l.a})`; g.lineWidth = l.t; g.beginPath(); for (let u = 0; u <= len + 16; u += 16) { const v = Math.min(u, len); g.lineTo(X + v, i * bh + l.y + Math.sin(v / len * Math.PI * 2 * l.f + l.p) * l.m); } g.stroke(); }
+        g.restore(); if (!long) { g.fillStyle = gap; g.fillRect(X + len - 1.2, i * bh, 2, bh); }
       }
-      g.restore(); g.fillStyle = gap; g.fillRect(x + len - 1.2, i * bh, 2, bh); x += len;
+      x = (x + len) % w;
     }
     g.fillStyle = gap; g.fillRect(0, i * bh, w, 2);
   }
 }
-const wood = (c = [190, 146, 96], n = 1) => mat("#ffffff", 0.55, { map: canvasTex(512, 512, (g, w, h) => boards(g, w, h, { base: c, n, spread: 8, gap: "rgba(0,0,0,0)" })) });
+const wood = (c = [190, 146, 96], n = 1, o = {}) => mat("#ffffff", 0.55, { map: canvasTex(512, 512, (g, w, h) => boards(g, w, h, { base: c, n, spread: 8, gap: "rgba(0,0,0,0)", long: true, ...o })) });
 
 function env(scene, top, bottom, intensity, power = 1.4) {
   const t = new GradientEquirectTexture(512); t.topColor.set(top); t.bottomColor.set(bottom); t.exponent = power; t.update();
@@ -98,20 +100,20 @@ function plant(p, x, z, s = 1, n = 10, pot = "#f3f1ec") {
   return g;
 }
 function tin(p, x, y, z, colour, { r = 0.095, h = 0.21, open = true, yaw = 0, label = true } = {}) {
-  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw; p.add(g);
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw - Math.PI / 2; p.add(g); // the name faces forward at 0
   const prof = [[0, 0.004], [r * 0.97, 0.004], [r, 0], [r, 0.006], [r * 0.985, 0.01], [r * 0.985, h - 0.01], [r, h - 0.006], [r, h], [r * 0.9, h], [r * 0.9, h - 0.012], [r * 0.975, h - 0.014], [r * 0.975, 0.01]].map(a => new THREE.Vector2(...a));
   mesh(new THREE.LatheGeometry(prof, 96), new THREE.MeshStandardMaterial({ color: "#c9ccd0", roughness: 0.25, metalness: 1, side: THREE.DoubleSide }), 0, 0, 0, g);
   if (label) {
     const lt = canvasTex(1024, 256, (c, w, hh) => {
       c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, hh); c.fillStyle = colour; c.fillRect(0, hh * 0.62, w, hh * 0.38);
-      c.fillStyle = "#111"; c.font = "800 76px Gabarito, Arial"; c.textAlign = "center"; for (const k of [0.25, 0.75]) c.fillText("paintlark", w * k, hh * 0.43);
+      c.fillStyle = "#111"; c.font = "800 68px Gabarito, Arial"; c.textAlign = "center"; for (const k of [0.25, 0.75]) c.fillText("paintlark", w * k, hh * 0.43);
     });
     mesh(new THREE.CylinderGeometry(r * 0.992, r * 0.992, h * 0.74, 96, 1, true), mat("#ffffff", 0.45, { map: lt }), 0, h * 0.47, 0, g);
   }
   if (open) mesh(new THREE.CylinderGeometry(r * 0.96, r * 0.96, 0.004, 64), mat(colour, 0.12), 0, h * 0.86, 0, g);
   else { cyl(r * 0.9, r * 0.9, 0.006, metal("#d3d6da", 0.2), 0, h - 0.006, 0, g); cyl(r * 0.8, r * 0.8, 0.004, metal("#d3d6da", 0.25), 0, h - 0.004, 0, g); }
-  // bail handle, resting down one side
-  const hp = []; for (let i = 0; i <= 30; i++) { const a = Math.PI * i / 30; hp.push(new THREE.Vector3(Math.cos(a) * r * 1.04, h * 0.72 - Math.sin(a) * r * 1.02, r * 0.25 + Math.sin(a) * r * 0.8)); }
+  // bail handle, hanging down the back so it never crosses the name
+  const hp = []; for (let i = 0; i <= 30; i++) { const a = Math.PI * i / 30; hp.push(new THREE.Vector3(-r * 0.2 - Math.sin(a) * r * 0.86, h * 0.72 - Math.sin(a) * r * 1.02, Math.cos(a) * r * 1.04)); }
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp), 48, 0.0021, 8), metal("#aeb1b5", 0.3)));
   return g;
 }
@@ -192,8 +194,8 @@ export function room({ colour, night = false, portrait = false, mask = false }) 
   const fl = mesh(new THREE.PlaneGeometry(14, 14), floorM, 0, 0, 7, s); fl.rotation.x = -Math.PI / 2; fl.name = "floor";
   box(14, 0.14, 0.022, mat("#ffffff", 0.4), 0, 0.07, 0.011, s).name = "skirt";
   const f = new THREE.Group(); s.add(f); const C = colour || "#e9e6df";
-  if (portrait) { armchair(f, -0.42, 0.95, 0.42); plant(f, -1.0, 0.45, 1.02, 11); ladder(f, 0.72, 0.62, -0.38, 1.5); cloth(f, 0.66, 0.9, 1.15, 1.2); tin(f, 0.28, 0.022, 1.35, C, { yaw: 0.6 }); tin(f, 0.52, 0.022, 1.5, C, { open: false, yaw: 2 }); }
-  else { armchair(f, 1.02, 0.95, 0.34); lamp(f, 0.3, 0.5, night); plant(f, 2.72, 0.5, 1.08, 12); ladder(f, 1.98, 0.62, -0.42, 1.72); cloth(f, 1.98, 1.0, 1.35, 1.35); tin(f, 1.5, 0.022, 1.5, C, { yaw: 0.6 }); tin(f, 1.78, 0.022, 1.62, C, { open: false, yaw: 2 }); }
+  if (portrait) { armchair(f, -0.42, 0.95, 0.42); plant(f, -1.0, 0.45, 1.02, 11); ladder(f, 0.72, 0.62, -0.38, 1.5); cloth(f, 0.66, 0.9, 1.15, 1.2); tin(f, 0.28, 0.022, 1.35, C, { yaw: -0.2 }); tin(f, 0.52, 0.022, 1.5, C, { open: false, yaw: 0.05 }); }
+  else { armchair(f, 1.02, 0.95, 0.34); lamp(f, 0.3, 0.5, night); plant(f, 2.72, 0.5, 1.08, 12); ladder(f, 1.98, 0.62, -0.42, 1.72); cloth(f, 1.98, 1.0, 1.35, 1.35); tin(f, 1.5, 0.022, 1.5, C, { yaw: -0.36 }); tin(f, 1.78, 0.022, 1.62, C, { open: false, yaw: -0.2 }); }
   if (portrait && night) lamp(f, 0.12, 0.35, true);
   if (!night) sunWindow(s, portrait ? [-5, 6, 8.5] : [-4.4, 6, 9], [portrait ? 0.5 : 2.0, portrait ? 1.12 : 1.45, 0], [1.25, portrait ? 1.2 : 1.5], 900);
   const cam = new THREE.PerspectiveCamera(portrait ? 31 : 29, 1, 0.1, 60);
@@ -226,7 +228,7 @@ export function outside({ colour }) {
   const tri = new THREE.Shape([[-2.55, 0], [2.55, 0], [0, 1.28]].map(a => new THREE.Vector2(...a))), G = new THREE.ExtrudeGeometry(tri, { depth: 8.96, bevelEnabled: false }); G.rotateY(Math.PI / 2); mesh(G, wall, -4.48, 2.9, -2.5, s);
   box(9.9, 0.2, 0.04, white, 0, 2.74, 0.78, s); rod([-4.95, 2.83, 0.86], [4.95, 2.83, 0.86], 0.055, white, s); rod([4.2, 2.78, 0.84], [4.2, 2.5, 0.07], 0.04, white, s); rod([4.2, 2.5, 0.07], [4.2, 0.05, 0.07], 0.04, white, s);
   frame(s, -2.75, 1.55, 0.03, 1.7, 1.3); frame(s, 2.6, 1.55, 0.03, 1.7, 1.3);
-  box(1.2, 2.2, 0.06, white, 0, 1.1, 0.02, s); box(1.0, 2.06, 0.08, wood([150, 100, 58], 5), 0, 1.04, 0.04, s); cyl(0.02, 0.02, 0.26, metal("#d7b56a", 0.25), 0.4, 1.02, 0.13, s);
+  box(1.2, 2.2, 0.06, white, 0, 1.1, 0.02, s); box(1.0, 2.06, 0.08, wood([150, 100, 58], 5, { vertical: true, gap: "rgba(50,28,10,.7)", spread: 5 }), 0, 1.04, 0.04, s); cyl(0.02, 0.02, 0.26, metal("#d7b56a", 0.25), 0.4, 1.02, 0.13, s);
   box(2.3, 0.14, 1.5, mat("#cfcac2", 0.9), 0, 0.07, 0.75, s); for (let i = 0; i < 6; i++) box(1.1, 0.04, 0.62, mat("#d8d3ca", 0.9), R(-0.04, 0.04), 0.02, 1.95 + i * 0.78, s);
   plant(s, -1.65, 0.6, 1.35, 11, "#ffffff"); plant(s, 1.65, 0.6, 1.2, 10, "#ffffff"); plant(s, -4.2, 0.8, 1.9, 14, "#6f6a62"); plant(s, 4.9, 1.2, 1.7, 13, "#6f6a62");
   spot(s, [-16, 17, 20], [0, 1, 0], 4300, "#fff1da", 0.3, 0.4);
@@ -254,7 +256,7 @@ export function inside({ colour }) {
   const r = new THREE.Group(); r.position.set(0.6, 1.33, 0.034); r.rotation.x = -0.2; s.add(r); roller(r, colour, { w: 0.26, pole: 0.9 });
   box(8, 0.16, 0.024, mat("#fff", 0.35), 0, 0.08, 0.012, s); box(8, 0.03, 0.003, mat("#3f86d8", 0.6), 0, 0.176, 0.006, s);
   const fl = mesh(new THREE.PlaneGeometry(8, 5), mat("#fff", 0.42, { map: canvasTex(1024, 1024, (g, w, h) => boards(g, w, h, { n: 8, base: [206, 168, 122] }), 3, 2) }), 0, 0, 2.5, s); fl.rotation.x = -Math.PI / 2;
-  cloth(s, 0.5, 0.75, 3.2, 1.2); tin(s, 1.02, 0.022, 0.62, colour, { r: 0.13, h: 0.28, yaw: 0.5 });
+  cloth(s, 0.5, 0.75, 3.2, 1.2); tin(s, 1.02, 0.022, 0.62, colour, { r: 0.13, h: 0.28, yaw: -0.22 });
   ladder(s, -1.05, 0.62, 0.5, 1.75);
   sunWindow(s, [-4.4, 4.6, 7.5], [-0.3, 1.5, 0], [1.2, 1.3], 620);
   return { scene: s, camera: cam(35, [0.35, 1.2, 4.35], [0.12, 1.0, 0]) };
@@ -271,19 +273,19 @@ export function doors({ colour }) {
   const kp = new THREE.TorusGeometry(0.045, 0.009, 20, 60); mesh(kp, b, 0, 1.72, 0.062, s);
   box(1.8, 0.14, 0.9, mat("#d4cfc6", 0.9), 0, -0.06, 0.5, s, 0.012); const g = mesh(new THREE.PlaneGeometry(12, 8), mat("#c9c3b8", 0.95), 0, -0.13, 4, s); g.rotation.x = -Math.PI / 2;
   box(0.75, 0.018, 0.42, mat("#8d6f4c", 1), 0, 0.02, 0.48, s); plant(s, -1.0, 0.42, 1.1, 11, "#2c2c2c"); plant(s, 1.02, 0.4, 0.95, 10, "#2c2c2c");
-  const f = new THREE.Group(); f.position.set(0.62, -0.13, 1.0); s.add(f); tin(f, 0, 0, 0, colour, { r: 0.1, h: 0.21, yaw: 1 });
+  const f = new THREE.Group(); f.position.set(0.62, -0.13, 1.0); s.add(f); tin(f, 0, 0, 0, colour, { r: 0.1, h: 0.21, yaw: -0.1 });
   sunWindow(s, [-5, 6.2, 8], [0.35, 1.25, 0], [2.6, 2.3], 480);
   return { scene: s, camera: cam(33, [0.42, 1.3, 4.55], [0, 1.13, 0]) };
 }
 export function decks({ colour }) {
   seed = 31; const s = new THREE.Scene(); sky(s); lawn(s, 60, 40, -10);
-  const mk = (base, r) => mat("#fff", r, { map: canvasTex(1024, 128, (g, w, h) => boards(g, w, h, { n: 1, base, spread: 10, gap: "rgba(0,0,0,0)" })) });
+  const mk = (base, r) => mat("#fff", r, { map: canvasTex(1024, 128, (g, w, h) => boards(g, w, h, { n: 1, base, spread: 10, gap: "rgba(0,0,0,0)", long: true })) });
   const oiled = [0, 1, 2].map(i => mk([150 + i * 6, 86 + i * 5, 44], 0.28)), dry = [0, 1, 2].map(i => mk([176 + i * 4, 168 + i * 3, 156], 0.9));
   for (let i = 0; i < 26; i++) { const z = 2.6 - i * 0.145, cut = i < 9 ? (i < 8 ? -9 : 0.15) : 9; const L = 6; if (cut > -3 && cut < 3) { box(cut + 3, 0.03, 0.138, oiled[i % 3], (cut - 3) / 2, 0, z, s); box(3 - cut, 0.0299, 0.138, dry[i % 3], (cut + 3) / 2, 0, z, s); } else box(L, 0.03, 0.138, cut > 0 ? oiled[i % 3] : dry[i % 3], 0, 0, z, s); }
   box(6, 0.4, 0.05, mk([140, 82, 42], 0.5), 0, -0.2, -1.1, s);
   const br = new THREE.Group(); br.position.set(0.2, 0.05, 1.3); br.rotation.set(0, -0.35, 0); s.add(br); // a wide brush lying on the wet edge
   box(0.02, 0.028, 0.12, mat("#4a3524", 0.9), -0.07, 0, 0, br); box(0.05, 0.03, 0.125, metal("#c9ccd0", 0.25), -0.035, 0, 0, br); box(0.05, 0.026, 0.11, wood([214, 170, 112]), 0.012, 0, 0, br, 0.012); const h = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.14, 8, 24), wood([214, 170, 112])); h.rotation.z = Math.PI / 2; h.position.set(0.11, 0, 0); br.add(h);
-  tin(s, 0.95, 0.016, 1.12, colour, { r: 0.1, h: 0.2, yaw: 0.6 });
+  tin(s, 0.95, 0.016, 1.12, colour, { r: 0.1, h: 0.2, yaw: -0.1 });
   const pot = new THREE.Group(); pot.position.set(-1.55, 0.016, -0.35); s.add(pot); plant(pot, 0, 0, 1.15, 12, colour); const pt2 = new THREE.Group(); pt2.position.set(1.95, 0.016, -0.6); s.add(pt2); plant(pt2, 0, 0, 0.95, 11, "#ffffff");
   const bench = wood([170, 112, 62]); for (let i = 0; i < 4; i++) box(1.7, 0.035, 0.1, bench, 0.15, 0.45, -0.72 + i * 0.115, s); for (const q of [-1, 1]) box(0.06, 0.44, 0.42, mat("#222", 0.5), 0.15 + q * 0.68, 0.225, -0.55, s);
   box(0.46, 0.14, 0.4, mat(colour, 0.95), -0.28, 0.54, -0.56, s, 0.06);
@@ -306,7 +308,7 @@ export function cracks({ colour }) {
   const k = new THREE.Group(); k.position.set(-0.71, 1.04, 0.035); k.rotation.set(-0.42, 0, -0.5); s.add(k); // filling knife
   box(0.15, 0.1, 0.0016, metal("#d8dbdf", 0.16), 0, 0, 0, k, 0.0006); box(0.05, 0.05, 0.004, metal("#d8dbdf", 0.2), 0, -0.07, 0, k, 0.001); box(0.03, 0.15, 0.022, wood([196, 120, 60]), 0, -0.16, 0, k, 0.01);
   mesh(new THREE.SphereGeometry(0.03, 32, 20), mat("#fff", 0.6), 0.01, 0.045, 0.012, k).scale.set(1.9, 0.6, 0.45);
-  const sh = wood([206, 160, 108]); box(4, 0.04, 0.34, sh, 0, 0.42, 0.17, s); tin(s, 0.12, 0.44, 0.17, colour, { r: 0.075, h: 0.16, yaw: 0.7 }); 
+  const sh = wood([206, 160, 108]); box(4, 0.04, 0.34, sh, 0, 0.42, 0.17, s); tin(s, 0.12, 0.44, 0.17, colour, { r: 0.075, h: 0.16, yaw: -0.14 }); 
   const tub = [[0, 0], [0.075, 0], [0.085, 0.11], [0.09, 0.112], [0.09, 0.12], [0.078, 0.12], [0.072, 0.1], [0, 0.098]].map(a => new THREE.Vector2(...a)); mesh(new THREE.LatheGeometry(tub, 64), mat("#ffffff", 0.4, { side: THREE.DoubleSide }), -0.22, 0.44, 0.18, s);
   spot(s, [-2.4, 3.4, 2.6], [0, 1, 0], 26, "#fff0d8", 0.08, 0.6);
   return { scene: s, camera: cam(30, [-0.18, 1.12, 2.35], [-0.18, 1.02, 0]) };
@@ -314,7 +316,7 @@ export function cracks({ colour }) {
 export function tins() { // all six colours in a row
   seed = 3; const s = new THREE.Scene(); env(s, "#ffffff", "#ffffff", 0.95); const m = mat("#ffffff", 0.8);
   const f = mesh(new THREE.PlaneGeometry(20, 20), m, 0, 0, 0, s); f.rotation.x = -Math.PI / 2; mesh(new THREE.PlaneGeometry(20, 10), m, 0, 5, -3, s);
-  Object.values(COLOURS).forEach((c, i) => tin(s, (i - 2.5) * 0.27, 0, (i % 2) * 0.05, c, { r: 0.105, h: 0.23, yaw: -1.5 }));
+  Object.values(COLOURS).forEach((c, i) => tin(s, (i - 2.5) * 0.27, 0, (i % 2) * 0.05, c, { r: 0.105, h: 0.23, yaw: -0.05 }));
   spot(s, [-3, 4, 3], [0, 0, 0], 52, "#fff3e0", 0.12, 0.6);
   const c = new THREE.PerspectiveCamera(16, 2, 0.05, 50); c.position.set(0, 1.0, 3.4); c.lookAt(0, 0.09, 0); return { scene: s, camera: c };
 }

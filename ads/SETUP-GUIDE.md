@@ -1,5 +1,7 @@
 # How to run these ads
 
+**First version.** Made before Josh decided to sell one-page websites plus setup. The next chat does the missing research (see `docs/ADS-RESEARCH.md`), then reworks the ads and this page. Don't run these yet.
+
 Written for Josh, in plain words. Checked on 4 and 5 December 2026. Meta changes its screens often, so a button may have a slightly different name by the time you get there.
 
 Nothing has been published and no money has been spent. You type in the payment details yourself.
@@ -91,7 +93,7 @@ Write these down after 14 days:
 
 A simple way to decide:
 
-- **One sale pays for the test many times over.** At your normal price of R12 000, R1 610 of ads is about 13% of one website.
+- **Compare the cost with your price.** Divide what you spent by the websites you sold. If that's a small part of what one website brings in, carry on. The price for the one-page offer isn't set yet.
 - **People write, but nobody is serious:** change the words. Say who it's for, or put the price in the ad.
 - **People see it, but hardly anyone taps:** switch off the weakest ad and keep the two best.
 - **14 days and nobody real has written:** stop. Don't add money. Change the ad or the area first.

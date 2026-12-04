@@ -1,5 +1,7 @@
 # The words for each ad
 
+**First version.** Made before Josh decided to sell one-page websites plus setup. The next chat does the missing research (see docs/ADS-RESEARCH.md), then reworks the ads and this page. Don't run these yet.
+
 Copy these into Ads Manager. Every line fits Meta's suggested length, so nothing should be cut off.
 
 **Button:** "Send WhatsApp message" when clicks go to WhatsApp. "Learn more" when clicks go to the website.
