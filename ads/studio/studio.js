@@ -83,16 +83,16 @@ const ADS = {
     const says = ["This website paints itself.", "Tap a colour. It all changes.", "What could yours do?"].map(s => both(`<div class="say">${s}</div>`));
     const ph = phone(L[0], L[1], L[2], L[3], "/"); tapEl(); const end = offerEnd();
     kicker() || both(`<p class="note" style="bottom:42px;text-align:center">${MADE}</p>`);
-    const T = { tap1: 3.2, scroll: 7.9, end: 10.4 }, D = 4.3; // D matches the site's own repaint on a phone: one tap, played out in full
-    return { length: 13.5, start: "painting", seek(t, act) {
-      for (const [i, a, b] of [[0, -1, 2.95], [1, 3.0, 7.75], [2, 7.8, 99]]) says[i].forEach(e => show(e, t, a, b));
+    const T = { tap1: 3.6, scroll: 8.6, end: 11.4 }, D = 4.3; // D matches the site's own repaint on a phone: one tap, played out in full
+    return { length: 14.8, start: "painting", seek(t, act) {
+      for (const [i, a, b] of [[0, -1, 3.35], [1, 3.4, 8.45], [2, 8.5, 99]]) says[i].forEach(e => show(e, t, a, b));
       if (t < T.tap1) { if (!did("c0")) setColour("aloe"); roll(clamp((t + 0.3) / 2.1)); }
       if (t >= T.tap1 && !did("a")) { act.push({ click: '[data-colour="algoa"]' }); under.style.background = C.aloe; under.style.color = "#fff"; setColour("algoa"); }
       if (t >= T.tap1) roll(clamp((t - T.tap1 - 0.07) / D));
-      if (t > 2.5 && t < T.tap1 + 0.6) tapAt(t, T.tap1, ph, '[data-colour="algoa"]');
-      const s = ph.base ??= Math.max(ph.f.contentDocument.querySelector(".sample").offsetHeight, top(ph, ".chips") + ph.f.contentDocument.querySelector(".chips").offsetHeight + 12 - L[3]), a = top(ph, "#sv-inside", 80), b = top(ph, "#sv-doors", 80); go(ph, t < T.scroll ? s : s + io((t - T.scroll) / 0.6) * (a - s) + io((t - T.scroll - 1.2) / 0.7) * (b - a));
+      if (t > 2.9 && t < T.tap1 + 0.6) tapAt(t, T.tap1, ph, '[data-colour="algoa"]');
+      const s = ph.base ??= Math.max(ph.f.contentDocument.querySelector(".sample").offsetHeight, top(ph, ".chips") + ph.f.contentDocument.querySelector(".chips").offsetHeight + 12 - L[3]), a = top(ph, "#sv-inside", 80), b = top(ph, "#sv-doors", 80); go(ph, t < T.scroll ? s : s + io((t - T.scroll) / 0.6) * (a - s) + io((t - T.scroll - 1.4) / 0.7) * (b - a));
       endAt(end, t, T.end);
-    }, sounds: [["roll", 0, 1.8, 3], ["tap", T.tap1], ["roll", T.tap1 + 0.07, D, 3], ["swish", T.scroll], ["swish", T.scroll + 1.2], ["end", T.end], ["pop", T.end + 0.8], ["pop", T.end + 1.25]] };
+    }, sounds: [["roll", 0, 1.8, 3], ["tap", T.tap1], ["roll", T.tap1 + 0.07, D, 3], ["swish", T.scroll], ["swish", T.scroll + 1.4], ["end", T.end], ["pop", T.end + 0.8], ["pop", T.end + 1.25]] };
   },
   // 2. VIDEO: the quote writes itself
   "2-quote-writes-itself": () => {
@@ -100,17 +100,17 @@ const ADS = {
     const L = { story: [70, 566, 590, 1040], feed: [64, 296, 520, 724], square: [56, 60, 500, 800] }[F], B = { story: [480, 744, 530], feed: [500, 620, 520], square: [500, 560, 524] }[F];
     const says = ["Your customer taps.", "The message writes itself.", "You get a quote you can answer."].map(s => both(`<div class="say">${s}</div>`));
     const ph = phone(L[0], L[1], L[2], L[3], "/?colour=algoa#quote"); const bub = el(`<div id="bubble" style="left:${B[0]}px;top:${B[1]}px;width:${B[2]}px"></div>`, root); tapEl();
-    kicker() || both(`<p class="note" style="bottom:42px">${MADE}</p>`); const end = ending("Websites that get the details first.", "By Tarnfield, a two-person studio.<br><b>tarnfieldstudio.com</b>");
-    const steps = [["job", "Outside walls", 1.0], ["size", "The whole house", 2.2], ["suburb", "Walmer", 3.4], ["timing", "As soon as you can", 4.9], ["name", "Thandi", 6.1]], endAt = 9.6; let lines = 0, popAt = -9;
-    return { length: 12.6, start: "quote", seek(t, act) {
-      for (const [i, a, b] of [[0, -1, 2.75], [1, 2.8, 6.95], [2, 7, 99]]) says[i].forEach(e => show(e, t, a, b));
-      const d = ph.f.contentDocument, y0 = top(ph, "#q-job", 130), y1 = top(ph, "#q-timing", 330); go(ph, y0 + io((t - 2.7) / 0.6) * (y1 - y0) * 0.6 + io((t - 4.1) / 0.6) * (y1 - y0) * 0.4);
+    kicker() || both(`<p class="note" style="bottom:42px">${MADE}</p>`); const end = offerEnd();
+    const steps = [["job", "Outside walls", 1.15], ["size", "The whole house", 2.55], ["suburb", "Walmer", 3.9], ["timing", "As soon as you can", 5.65], ["name", "Thandi", 7.0]], E2 = 11.2; let lines = 0, popAt = -9;
+    return { length: 14.6, start: "quote", seek(t, act) {
+      for (const [i, a, b] of [[0, -1, 3.15], [1, 3.2, 7.95], [2, 8.0, 99]]) says[i].forEach(e => show(e, t, a, b));
+      const d = ph.f.contentDocument, y0 = top(ph, "#q-job", 130), y1 = top(ph, "#q-timing", 330); go(ph, y0 + io((t - 3.1) / 0.6) * (y1 - y0) * 0.6 + io((t - 4.7) / 0.6) * (y1 - y0) * 0.4);
       for (const [id, v, at] of steps) { const i = d.querySelector("#q-" + id); let want = t >= at ? v : ""; if (i.tagName === "INPUT" && t >= at) want = v.slice(0, Math.ceil((t - at) / 0.075)); if (i.value !== want) { i.value = want; i.dispatchEvent(new Event("input", { bubbles: true })); } }
       const cur = steps.find(s => t < s[2] + 0.45); if (cur) tapAt(t, cur[2], ph, "#q-" + cur[0]);
       const txt = d.querySelector("#q-preview").textContent, n = txt.split("\n").length; if (n !== lines) { lines = n; popAt = t; } bub.textContent = txt;
       const k = ease((t - 0.35) / 0.4); bub.style.opacity = k; bub.style.transform = `translateY(${(1 - k) * 60}px) scale(${1 + 0.035 * Math.sin(clamp((t - popAt) / 0.28) * Math.PI)})`;
-      end.style.opacity = clamp((t - endAt) / 0.25); end.firstChild.style.transform = `translateY(${(1 - ease((t - endAt) / 0.6)) * 60}px)`;
-    }, sounds: [["swish", 0.3], ...steps.map(s => ["tap", s[2]]), ...[3.4, 6.1].flatMap(a => [1, 2, 3, 4, 5].map(i => ["key", a + i * 0.075])), ["sent", 7.0], ["end", endAt]] };
+      endAt(end, t, E2);
+    }, sounds: [["swish", 0.3], ...steps.map(s => ["tap", s[2]]), ...[3.9, 7.0].flatMap(a => [1, 2, 3, 4, 5].map(i => ["key", a + i * 0.075])), ["sent", 8.0], ["end", E2], ["pop", E2 + 0.8], ["pop", E2 + 1.25]] };
   },
   // 3. PICTURE: a fresh coat
   "3-fresh-coat": () => {
@@ -147,9 +147,9 @@ const ADS = {
     const note = "Sample designs by Tarnfield. These businesses are made up.";
     if (F === "story") [under, coat].forEach(l => el(`<p class="note" style="top:276px">${note}</p>`, l)); else [under, coat].forEach(l => el(`<p class="note" style="bottom:40px;text-align:center">${note}</p>`, l));
     const back = x => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
-    const SEG = [[-0.05, 0.24, -0.8, 0], [0.85, 0.22, 0, 1], [1.55, 0.22, 1, 2], [2.25, 0.3, 2, 3]], P0 = 3.0, PD = 2.8, POP = 5.55;
+    const SEG = [[-0.05, 0.24, -0.8, 0], [1.25, 0.22, 0, 1], [2.45, 0.22, 1, 2], [3.65, 0.3, 2, 3]], P0 = 4.9, PD = 3.0, POP = 7.7;
     const pos = t => { let v = -0.8; for (const [a, d, f, to] of SEG) if (t >= a) v = f + (to - f) * (to === 3 ? back(clamp((t - a) / d)) : io((t - a) / d)); return v; };
-    return { length: 10.5, seek(t) {
+    return { length: 14.2, seek(t) {
       const v = pos(t), speed = Math.abs(pos(t + 0.012) - pos(t - 0.012)) / 0.024, i = clamp(Math.round(v), 0, 3);
       strip.style.transform = `scale(${ph.s}) translateX(${-v * 390}px)`; blur.setAttribute("stdDeviation", `${Math.min(26, speed * 3.2)} 0`);
       under.style.background = BG[i]; under.style.color = INK[i]; ph.style.transform = `rotate(${(-Math.min(1, speed / 7) * 3).toFixed(2)}deg) scale(${1 + 0.02 * Math.min(1, speed / 7)})`;
@@ -158,7 +158,7 @@ const ADS = {
       const lg = card.querySelector(".logo"), k = clamp((t - POP) / 0.5); lg.style.opacity = clamp(k * 4); lg.style.transform = `scale(${0.3 + 0.7 * back(k)})`;
       show(card.querySelector("h2"), t, POP + 0.4); const d = card.querySelector(".deal"), kd = clamp((t - POP - 0.95) / 0.45); d.style.opacity = clamp(kd * 4); d.style.transform = `rotate(-2deg) scale(${0.4 + 0.6 * back(kd)})`;
       const wa = card.querySelector(".wa"); show(wa, t, POP + 1.45); if (t > POP + 2.2) wa.style.transform = `scale(${1 + 0.035 * Math.sin((t - POP - 2.2) * 5) ** 2})`;
-    }, sounds: [["swish", 0], ["swish", 0.85], ["swish", 1.55], ["swish", 2.25], ["tap", 2.5], ["roll", P0, PD, 2], ["pop", POP], ["end", POP + 0.4], ["pop", POP + 0.95], ["pop", POP + 1.45]] };
+    }, sounds: [["swish", 0], ["swish", 1.25], ["swish", 2.45], ["swish", 3.65], ["tap", 3.9], ["roll", P0, PD, 2], ["pop", POP], ["end", POP + 0.4], ["pop", POP + 0.95], ["pop", POP + 1.45]] };
   },
   // 7. VIDEO: an ugly old website cracks, a scraper peels it off in strips, and a fresh new site is underneath.
   "7-peel-off": () => {
@@ -183,15 +183,15 @@ const ADS = {
     const curls = strips.map(() => el('<div class="curl"></div>', root)), FL = ["#c0c0c0", "#000080", "#ffd400", "#dcdcdc", "#1084d0", "#f4f4f4", "#ff0"];
     const flakes = []; for (let i = 0; i < N; i++) for (let k = 0; k < 10; k++) { const z = 10 + noise(i * 10 + k, 7) * 22, pts = [...Array(6)].map((_, j) => { const a = j / 6 * 6.283, r = 0.6 + noise(i * 10 + k, j) * 0.4; return `${(50 + Math.cos(a) * r * 50).toFixed(0)}% ${(50 + Math.sin(a) * r * 50).toFixed(0)}%`; }).join(","); flakes.push({ i, k, z, e: el(`<div class="flake" style="width:${z}px;height:${z * 0.8}px;background:${FL[(i * 10 + k) % FL.length]};clip-path:polygon(${pts})"></div>`, root) }); }
     const bw = SW * s * 1.18, scr = el(`<svg id="scraper" viewBox="0 0 200 330" style="width:${bw}px;height:${bw * 1.65}px"><defs><linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#8e949b"/><stop offset=".45" stop-color="#eef1f4"/><stop offset=".7" stop-color="#b5bbc2"/><stop offset="1" stop-color="#7b8188"/></linearGradient><linearGradient id="hd" x1="0" x2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect x="70" y="0" width="60" height="150" rx="26" fill="url(#hd)"/><rect x="62" y="140" width="76" height="34" rx="8" fill="#c9a227"/><path d="M60 172H140L196 326H4Z" fill="url(#bl)"/><path d="M4 326H196" stroke="#fff" stroke-width="3" opacity=".7"/></svg>`, root);
-    const S0 = 2.0, SD = 0.95, GAP = 1.12, CUT = S0 + (N - 1) * GAP + SD, at = i => S0 + i * GAP, line = (i, t) => io((t - at(i)) / SD) * (vh + 24) - 12;
+    const S0 = 2.7, SD = 1.2, GAP = 1.45, CUT = S0 + (N - 1) * GAP + SD, at = i => S0 + i * GAP, line = (i, t) => io((t - at(i)) / SD) * (vh + 24) - 12;
     const cx = i => ph.x + (i + 0.5) * SW * s, place = (x, y, r) => { scr.style.transform = `translate(${x - bw / 2}px, ${y - bw * 1.65}px) rotate(${r}deg)`; };
     const end = el(`<div class="fill" id="end"><div class="offer" style="top:${{ story: 380, feed: 140, square: 70 }[F]}px"><div class="logo">${MARK("#f5f5f7", "#f2c230")}<span>Tarnfield</span></div><h2>${OFFER}</h2><div class="deal">${DEAL}</div><div class="wa">${WA}<span>Message us on WhatsApp</span></div></div></div>`, root);
     if (F === "story") [under, coat, end].forEach(l => el(`<div class="note" style="top:276px;color:${l === under ? "#2a2520" : "#fff"}">${MADE}</div>`, l)); else [under, coat, end].forEach(l => el(`<div class="note" style="bottom:40px;text-align:center;color:${l === under ? "#2a2520" : "#fff"}">${MADE}</div>`, l));
-    const E = 7.7, back = x => 1 + 2.6 * (x - 1) ** 3 + 1.6 * (x - 1) ** 2;
-    return { length: 11.5, start: "done", run: 2700, seek(t) {
+    const E = 10.0, back = x => 1 + 2.6 * (x - 1) ** 3 + 1.6 * (x - 1) ** 2;
+    return { length: 14.6, start: "done", run: 2700, seek(t) {
       show(s1, t, -1, S0 - 0.05); show(s2, t, S0, CUT + 0.1); show(s3, t, CUT + 0.2);
       wrap.querySelectorAll(".mq").forEach(m => m.style.transform = `translateX(${-(t * 110) % 600}px)`); wrap.querySelectorAll(".blink").forEach(b => b.style.visibility = Math.floor(t * 2.5) % 2 ? "hidden" : "visible");
-      wrap.querySelectorAll(".age").forEach(a => a.style.opacity = clamp((t - 0.5) / 1.2)); wrap.querySelectorAll("path[pathLength]").forEach((p, j) => p.setAttribute("stroke-dashoffset", 1 - io((t - 0.7 - (j % 7) * 0.12) / 0.7)));
+      wrap.querySelectorAll(".age").forEach(a => a.style.opacity = clamp((t - 0.5) / 1.2)); wrap.querySelectorAll("path[pathLength]").forEach((p, j) => p.setAttribute("stroke-dashoffset", 1 - io((t - 0.8 - (j % 7) * 0.15) / 0.9)));
       ph.style.transform = `scale(${1 + 0.025 * io(t / 2)})`;
       strips.forEach((st, i) => { const y = Math.max(0, line(i, t)); st.style.clipPath = `inset(${t < at(i) ? 0 : y}px ${390 - (i + 1) * SW}px 0 ${i * SW}px)`; st.style.display = t > at(i) + SD ? "none" : ""; });
       curls.forEach((c, i) => { const live = t >= at(i) && t <= at(i) + SD + 1.2, q = clamp((t - at(i)) / SD), drop = Math.max(0, t - at(i) - SD); c.style.display = live ? "" : "none"; if (!live) return;
@@ -204,10 +204,10 @@ const ADS = {
         else if (t > CUT) { const k = io((t - CUT) / 0.5); place(cx(N - 1) + 500 * k, ph.y + vh * s + 300 * k, -18 + 30 * k); }
         else { const i = Math.min(N - 1, Math.floor((t - S0) / GAP)), inn = t - at(i); if (inn <= SD) place(cx(i), ph.y + line(i, t) * s, -18 + jig); else { const k = io((inn - SD) / (GAP - SD)); place(cx(i) + (cx(i + 1) - cx(i)) * k, ph.y + (vh * s + 10) * (1 - k) - 90 * Math.sin(k * Math.PI), -18 - 10 * Math.sin(k * Math.PI)); } } }
       coat.style.clipPath = `inset(${(1 - io((t - CUT - 0.05) / 0.55)) * 100}% 0 0 0)`;
-      const a = 0, b = top(ph, "#sv-inside", 80); go(ph, a + io((t - CUT - 0.7) / 0.8) * (b - a));
+      const a = 0, b = top(ph, "#sv-inside", 80); go(ph, a + io((t - CUT - 1.1) / 1.0) * (b - a));
       end.style.opacity = clamp((t - E) / 0.3); const o = end.querySelector(".offer"), lg = o.querySelector(".logo"), k = clamp((t - E - 0.1) / 0.5); lg.style.transform = `scale(${0.4 + 0.6 * back(k)})`;
       show(o.querySelector("h2"), t, E + 0.35); const d = o.querySelector(".deal"), kd = clamp((t - E - 0.8) / 0.45); d.style.opacity = clamp(kd * 4); d.style.transform = `rotate(-2deg) scale(${0.4 + 0.6 * back(kd)})`; show(o.querySelector(".wa"), t, E + 1.25);
-    }, sounds: [["crack", 0.7], ["crack", 1.15], ["swish", S0 - 0.45], ...[0, 1, 2].map(i => ["scrape", at(i), SD]), ["swish", CUT + 0.05], ["swish", CUT + 0.7], ["end", E], ["pop", E + 0.8], ["pop", E + 1.25]] };
+    }, sounds: [["crack", 0.8], ["crack", 1.4], ["swish", S0 - 0.45], ...[0, 1, 2].map(i => ["scrape", at(i), SD]), ["swish", CUT + 0.05], ["swish", CUT + 1.1], ["end", E], ["pop", E + 0.8], ["pop", E + 1.25]] };
   }
 };
 const A = ADS[AD](); window.ad = { length: A.length || 0, still: !!A.still, start: A.start, run: A.run || 0, sounds: A.sounds || [] };
