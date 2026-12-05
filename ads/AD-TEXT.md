@@ -2,7 +2,7 @@
 
 **The offer:** a one-page website, set up for you. **R2 999 launch price for our first 10 clients, then R3 500. No monthly fees.** Every picture and video says the limit, so the price is honest. After the 10th client, change the price and remake the ads.
 
-**Videos 1 and 2** get Leah's voice once the licensed clips from Microsoft Azure are in `ads/voice/` (see HANDOFF.md). Until then they have music only. Nothing in them needs the sound: the words are on screen.
+**Videos 1 and 2** have a calm woman's voice: Kokoro, a free voice engine whose licence (Apache 2.0) allows paid ads. The words are on screen too, so they work with the sound off.
 
 Nothing has been published. Josh decides when.
 
@@ -15,7 +15,7 @@ Copy these into Ads Manager. Every line fits Meta's suggested length, so nothing
 
 
 ## 1. It paints itself
-Video, 15 seconds, with Leah's voice once the licensed clips are in. Start with this one. It shows what people buy.
+Video, 15 seconds, with a woman's voice. Start with this one. It shows what people buy.
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Video, 15 seconds, with Leah's voice once the licensed clips are in. Start with 
 | Files | `final/1-paints-itself-feed-4x5.mp4`<br>`final/1-paints-itself-story-reel-9x16.mp4` |
 
 ## 2. The quote writes itself
-Video, 15 seconds, with Leah's voice once the licensed clips are in. For trades tired of "Hi, how much?" messages.
+Video, 15 seconds, with a woman's voice. For trades tired of "Hi, how much?" messages.
 
 | | |
 |---|---|

@@ -8,7 +8,7 @@ Last updated: 5 December 2026 (end of session 2).
 **The finished ads are in `ads/final/`** (open `ads/LOOK-AT-THE-ADS.html`), with their words in `ads/AD-TEXT.md` and the plain guide in `ads/SETUP-GUIDE.md`. Josh said "Yes, finish them" to the rough videos on 5 December 2026. **Nothing is published and no money is spent.** Publishing needs Josh's clear yes, and he types in any payment details.
 
 Still open:
-1. **Leah's licensed voice for videos 1 and 2.** Josh picked **Leah, 10% quicker** (Microsoft's South African English voice `en-ZA-LeahNeural`). His listening samples came from the free Edge reading voice, which he allowed for samples only: **never put those in an ad.** The real clips must come from a paid Microsoft Azure Speech resource (the paid tier allows commercial use; our lines cost well under R1). Josh has to open that account (it needs his card); see step 7 in `ads/SETUP-GUIDE.md`. Then make one clip per line in `ads/narration.json` into `ads/voice/<id>.wav` (silence trimmed, 10% quicker), and `npm run ads` puts them on videos 1 and 2 with the music ducked under the voice. Without those files the videos have music only, which works because every word is on screen. `VOICE_DIR=ads/voice-samples/lines/trim node ads/make.mjs 1- story` makes a rough cut with the sample voice, for listening only (`ads/voice-samples/` and `ads/rough/` aren't in git).
+1. **The voice on videos 1 and 2 is done.** Josh asked for a voice he can sell with, "more human, less robotic, calmer", and a woman. Videos 1 and 2 now use **Kokoro** (Kokoro-82M, voice `af_heart`), a free voice engine that runs on this computer. Its licence is **Apache 2.0, so it may be used in paid ads**, with no account and no cost. Made a little slower (speed 0.92), warmed with light EQ, compression and a small room sound, and each clip evened out to about -16 LUFS so the voice sits clearly above the ducked music (the finished videos measure about -15.5 LUFS). The clips are in `ads/voice/`; `npm run ads` mixes them in with the music ducked underneath. The accent is American-neutral: Kokoro has no South African voice. Listening samples of three Kokoro women's voices (`af_heart`, `af_bella`, `bf_emma`, British) are in `ads/voice-samples/kokoro-*.mp3`. To switch voice, make the clips with that voice and run `npm run ads`. A real South African accent needs Leah from a paid Microsoft Azure Speech account (Josh's card), ElevenLabs on a paid plan, or Josh recording the lines himself. The old Edge Leah samples are for listening only: **never put those in an ad.**
 2. **The Facebook Page, ad account and WhatsApp Business.** Josh has a separate chat called "Tarnfield Meta Business setup" that nobody here has read. Ask him whether they're ready.
 3. **Where to run it, and the budget.** Suggestions in `ads/SETUP-GUIDE.md`: WhatsApp, Gqeberha plus 40 km, R100 a day for 14 days.
 
@@ -23,7 +23,7 @@ Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh 
 |---|---|
 | **Sample website** for Paintlark, a made-up painting company | **Built, tested and live** at https://preview.paintlark.pages.dev, hidden from Google, with the fixed pictures |
 | **Ad-making tools** (`ads/`) | **Working** |
-| **Finished ads** | Seven ads in `ads/final/`, all selling the one-page offer with the price, with the realistic phone. Videos 1 and 2 wait for the licensed voice (see START HERE) |
+| **Finished ads** | Seven ads in `ads/final/`, all selling the one-page offer with the price, with the realistic phone. Videos 1 and 2 have a calm woman's voice (Kokoro, licensed for ads) |
 | **Research** | Done, see `docs/ADS-RESEARCH.md`. Josh chose the price. Meta's Ad Library needs a Facebook login, so it wasn't looked at |
 | **Publishing** | Nothing is published, no ad account was opened, no money was spent |
 
@@ -39,7 +39,7 @@ So:
 - **The quality:** finished, professional ads, not screenshots with text on top. Smooth motion, text that reads easily on a phone, and a first second that works with the sound off. A few excellent ads are better than many average ones.
 - **The skills:** read `website-creation`. Also look at `scroll-craft:scroll-craft`, `example-skills:frontend-design` and `example-skills:canvas-design`. Where a skill clashes with Josh's rules, his rules win.
 
-### Added later the same night (Josh, in the Bennett chat). All done in session 2 (the voice waits for the Azure account)
+### Added later the same night (Josh, in the Bennett chat). All done in session 2
 - **A narrator on two videos:** "we need to work on the videos maybe 2 with ai voice narrrator". Read as: put an AI voice on the two videos that exist. Told to Josh: a natural South African accent; samples of a few voices reading the same script FIRST; nothing goes on a video until he picks one; the words stay on screen. Check that the voice may be used in paid ads and whether Meta wants AI voices labelled. Ask before paying for a voice. First scripts (he hasn't approved or changed them):
   - Video 1: "This website paints itself. Tap a colour, and everything changes. What could yours do? We're Tarnfield. We build one-page websites for South African businesses, and we set them up for you. Message us on WhatsApp."
   - Video 2: "Your customer taps a few answers, and the WhatsApp message writes itself. You get a quote request you can actually answer. One-page websites, set up for you, by Tarnfield. Message us on WhatsApp."
@@ -56,12 +56,12 @@ So:
 | Area | Suggested for a first test: Gqeberha and about 40 km around it. "South Africans" may mean he wants it wider |
 | Budget | Suggested for a first test: R100 a day for 14 days, about R1 610 with VAT |
 | Page and accounts | Not known whether Tarnfield has a Facebook Page, an ad account or WhatsApp Business. An ad can't run without a Page. Ask him (he has a separate chat about it) |
-| Microsoft Azure account | Needed only for Leah's licensed voice on videos 1 and 2 |
+| Microsoft Azure account | Only if Josh wants a real South African accent (Leah) instead of the Kokoro voice |
 
 Chosen while building, and Josh can change any of it: the trade, the name Paintlark, the look.
 
 ## d. Next steps
-1. When Josh has the Azure account: make Leah's clips (START HERE), `npm run ads`, listen, check the timing against the words on screen.
+1. Josh listens to videos 1 and 2 with the voice on his phone. If he wants another voice, see START HERE.
 2. When the Page and ad account are ready: walk Josh through `ads/SETUP-GUIDE.md`. Check every ad in Meta's own preview, for every place, so no words sit under the buttons and the "made-up business" line shows. Switch off Meta's automatic "enhancements".
 3. Look at Meta's Ad Library signed in (country South Africa, "website design"), compare, and redo anything weak.
 4. After 14 days: write down the numbers in the guide and decide with Josh.
@@ -139,4 +139,4 @@ Cloudflare Pages project `paintlark` on Josh's account, `preview` branch only. n
 | 5 Dec 2026 | Ads by eye, at phone size, every video in frames and every picture in every shape | fixed on the way: paint edge cutting "coat", price breaking over two lines, sticker covering headlines, oversized chat icon, missing web address on video 7's last card, video 6's first frame blank, video 2's phone covering the "made-up business" line |
 | 5 Dec 2026 | Ad words (`node ads/text.mjs`) | all within Meta's lengths |
 
-Not done: Leah's licensed voice (needs Josh's Azure account), Meta's own preview of the ads (needs the ad account), a check on a real phone, Meta's Ad Library (needs a Facebook login), and the CIPC name check. Nobody has listened to the finished sound on a phone yet.
+Not done: a South African accent (Kokoro has none; Leah needs Josh's Azure account), Meta's own preview of the ads (needs the ad account), a check on a real phone, Meta's Ad Library (needs a Facebook login), and the CIPC name check. Nobody has listened to the finished sound on a phone yet.

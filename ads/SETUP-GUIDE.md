@@ -38,7 +38,6 @@ The other two choices:
    - Country **South Africa**, currency **rand**, time zone **Johannesburg**. Get these right the first time: changing the time zone later closes the account and starts a new one.
 5. **A payment method.** Your card, typed in by you.
 6. **A spending limit** on the account (under Billing). Set it to R1 700. Then a mistake can't cost more than that.
-7. **For Leah's voice only: a Microsoft Azure account** (portal.azure.com) with a "Speech" resource on the paid ("Standard") tier. It asks for your card. Our lines cost well under R1. Then tell the chat, and it makes the voice clips and puts them on videos 1 and 2. The free listening samples must not go in the ads.
 
 ## Setting it up, step by step
 
@@ -58,7 +57,7 @@ Go to **adsmanager.facebook.com** and press **Create**.
 
 **3. Ads**
 - Make one ad for each one you're running (see the short version). The words are in [AD-TEXT.md](AD-TEXT.md). Open [LOOK-AT-THE-ADS.html](LOOK-AT-THE-ADS.html) to see them all.
-- **Before you upload videos 1 and 2:** if Leah's licensed voice is in by then, use the new files. If not, they work fine with music only.
+- **Videos 1 and 2 have a calm woman's voice** (Kokoro, free, and its licence allows paid ads). The words are on screen too, for people who scroll with the sound off.
 - Upload the **feed** file. Then choose "edit placements" and put the **story-reel** file in for Stories and Reels, with the short text.
 - Button: **Send WhatsApp message**.
 - First message: copy it from AD-TEXT.md.

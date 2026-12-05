@@ -8,10 +8,10 @@ const MAX = { main: 125, reels: 44, headline: 27, description: 30 };
 // The offer (Josh, 5 December 2026): a one-page website, set up for you. R2 999 launch price for the first 10 clients, then R3 500.
 // After the 10th client: change PRICE in ads/studio/studio.js and the prices below, then `npm run ads` and `node ads/text.mjs`.
 export const ADS = [
-  { id: "1-paints-itself", name: "It paints itself", kind: "Video, 15 seconds, with Leah's voice once the licensed clips are in", use: "Start with this one. It shows what people buy.",
+  { id: "1-paints-itself", name: "It paints itself", kind: "Video, 15 seconds, with a woman's voice", use: "Start with this one. It shows what people buy.",
     main: "This website repaints itself when you tap a colour. We build one-page websites like it for R2 999, set up for you.",
     reels: "A website that paints itself. R2 999.", headline: "One-page website, R2 999", description: "Set up for you. No monthly fee" },
-  { id: "2-quote-writes-itself", name: "The quote writes itself", kind: "Video, 15 seconds, with Leah's voice once the licensed clips are in", use: "For trades tired of \"Hi, how much?\" messages.",
+  { id: "2-quote-writes-itself", name: "The quote writes itself", kind: "Video, 15 seconds, with a woman's voice", use: "For trades tired of \"Hi, how much?\" messages.",
     main: "Your customers tap a few answers and the WhatsApp message writes itself. One-page websites, set up for you, for R2 999.",
     reels: "Quote requests that write themselves.", headline: "Get the details first", description: "One-page website, R2 999" },
   { id: "3-fresh-coat", name: "A fresh coat", kind: "Picture", use: "For owners who already have an old website.",
@@ -40,7 +40,7 @@ const md = `# The words for each ad
 
 **The offer:** a one-page website, set up for you. **R2 999 launch price for our first 10 clients, then R3 500. No monthly fees.** Every picture and video says the limit, so the price is honest. After the 10th client, change the price and remake the ads.
 
-**Videos 1 and 2** get Leah's voice once the licensed clips from Microsoft Azure are in \`ads/voice/\` (see HANDOFF.md). Until then they have music only. Nothing in them needs the sound: the words are on screen.
+**Videos 1 and 2** have a calm woman's voice: Kokoro, a free voice engine whose licence (Apache 2.0) allows paid ads. The words are on screen too, so they work with the sound off.
 
 Nothing has been published. Josh decides when.
 
@@ -71,7 +71,7 @@ const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const media = f => f.endsWith(".mp4") ? `<video src="final/${f}" controls loop playsinline preload="metadata"></video>` : `<img src="final/${f}" alt="">`;
 writeFileSync("ads/LOOK-AT-THE-ADS.html", `<!doctype html><html lang="en-ZA"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tarnfield ads</title>
 <style>body{margin:0;background:#fff;color:#111;font:17px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:40px 20px 80px}h1{font-size:40px;line-height:1.1;margin:0 0 8px}h2{font-size:27px;margin:64px 0 2px}p{margin:0 0 16px;max-width:65ch}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;align-items:start}.card{border:1px solid #ddd;border-radius:14px;overflow:hidden}.card p{padding:14px 16px 12px;margin:0;font-size:15px}.card img,.card video{width:100%;display:block}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f3f3f3;padding:12px 16px}.foot b{display:block;font-size:17px;line-height:1.25}.foot small{color:#555}.btn{flex:none;border:1px solid #bbb;border-radius:8px;padding:7px 11px;font-weight:600;font-size:14px}figcaption{font-size:15px;color:#555;margin-top:8px}figure{margin:0}figure img,figure video{width:100%;border-radius:14px;display:block;border:1px solid #ddd}</style>
-<main><h1>The Tarnfield ads</h1><p>The first box shows roughly how each ad looks in a Facebook feed, with its words. Next to it are the other shapes. Nothing here has been published. Every ad sells one-page websites, set up for you: R2 999 launch price for the first 10 clients, then R3 500. Videos 1 and 2 get a voice once the licensed clips are in.</p>
+<main><h1>The Tarnfield ads</h1><p>The first box shows roughly how each ad looks in a Facebook feed, with its words. Next to it are the other shapes. Nothing here has been published. Every ad sells one-page websites, set up for you: R2 999 launch price for the first 10 clients, then R3 500. Videos 1 and 2 have a calm woman's voice.</p>
 ${ADS.map(a => { const f = files(a.id), feed = f.find(x => x.includes("feed")); return `<h2>${a.id[0]}. ${esc(a.name)}</h2><p>${esc(a.kind)}. ${esc(a.use)}</p><div class="row">${feed ? `<div class="card"><p>${esc(a.main)}</p>${media(feed)}<div class="foot"><span><b>${esc(a.headline)}</b><small>${esc(a.description)}</small></span><span class="btn">WhatsApp</span></div></div>` : ""}${f.filter(x => x !== feed).map(x => `<figure>${media(x)}<figcaption>${x.includes("story") ? "Stories and Reels: " + esc(a.reels) : "Square"}</figcaption></figure>`).join("")}</div>`; }).join("\n")}
 </main></html>\n`);
 console.log("All text fits. Wrote ads/AD-TEXT.md and ads/LOOK-AT-THE-ADS.html");
