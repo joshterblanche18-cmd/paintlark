@@ -3,7 +3,7 @@
 //   node ads/make.mjs 3- feed        only ads starting 3-, only the feed size
 //   node ads/make.mjs 1- story at=1,4,8   just a few frames of a video, into ads/check/
 // Sizes are the ones Meta's ads guide asks for: feed 1440 x 1800, Stories and Reels 1440 x 2560, square 1440 x 1440.
-import { chromium } from "@playwright/test"; import { spawn, execFileSync } from "node:child_process"; import { mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs"; import { extname } from "node:path"; import { soundtrack } from "./sound.mjs";
+import { chromium } from "@playwright/test"; import { spawn, execFileSync } from "node:child_process"; import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from "node:fs"; import { extname } from "node:path"; import { soundtrack } from "./sound.mjs";
 const args = process.argv.slice(2), at = args.find(a => a.startsWith("at="))?.slice(3).split(",").map(Number), [which = "", size = ""] = args.filter(a => !a.startsWith("at="));
 const SIZES = { feed: [1080, 1350], story: [1080, 1920], square: [1080, 1080] }, FPS = 30, PORT = 4697;
 const LIST = ["1-paints-itself", "2-quote-writes-itself", "3-fresh-coat", "4-on-their-phone", "5-local", "6-big-roller", "7-peel-off"].filter(a => a.startsWith(which));
@@ -32,7 +32,12 @@ try { for (const ad of LIST) for (const [fmt, [w, h]] of Object.entries(SIZES)) 
   }
   if (!at) {
     writeFileSync(`ads/check/${name}.wav`, soundtrack(info.length, info.sounds));
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", `${dir}/%04d.jpg`, "-i", `ads/check/${name}.wav`, "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", String(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-use_editlist", "0", "-movflags", "+faststart", `ads/final/${name}.mp4`]);
+    // The narrator: one clip per line, placed at its time in ads/narration.json. The music ducks under the voice.
+    // Clips come from ads/voice/ (the licensed ones). VOICE_DIR=ads/voice-samples/lines/trim uses Josh's listening samples, for rough cuts only.
+    const lines = JSON.parse(readFileSync("ads/narration.json", "utf8"))[ad], vdir = process.env.VOICE_DIR || "ads/voice";
+    const voiced = lines && lines.every(([, id]) => existsSync(`${vdir}/${id}.wav`)), audio = voiced ? [...lines.flatMap(([, id]) => ["-i", `${vdir}/${id}.wav`])] : [];
+    const mix = voiced ? ["-filter_complex", lines.map(([at], i) => `[${i + 2}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${Math.round(at * 1000)}:all=1[v${i}]`).join(";") + `;${lines.map((_, i) => `[v${i}]`).join("")}amix=inputs=${lines.length}:normalize=0,volume=1.6,asplit[vo][sc];[1:a]volume=0.8[mu];[mu][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[du];[du][vo]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]`, "-map", "0:v", "-map", "[a]"] : [];
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", `${dir}/%04d.jpg`, "-i", `ads/check/${name}.wav`, ...audio, ...mix, "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", String(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-use_editlist", "0", "-movflags", "+faststart", `ads/final/${name}.mp4`]);
     rmSync(dir, { recursive: true, force: true }); console.log(name, info.length + "s");
   }
   await c.close();

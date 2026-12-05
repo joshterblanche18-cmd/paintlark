@@ -83,16 +83,16 @@ const ADS = {
     const says = ["This website paints itself.", "Tap a colour. It all changes.", "What could yours do?"].map(s => both(`<div class="say">${s}</div>`));
     const ph = phone(L[0], L[1], L[2], L[3], "/"); tapEl(); const end = offerEnd();
     kicker() || both(`<p class="note" style="bottom:42px;text-align:center">${MADE}</p>`);
-    const T = { tap1: 3.6, scroll: 8.6, end: 11.4 }, D = 4.3; // D matches the site's own repaint on a phone: one tap, played out in full
-    return { length: 14.8, start: "painting", seek(t, act) {
-      for (const [i, a, b] of [[0, -1, 3.35], [1, 3.4, 8.45], [2, 8.5, 99]]) says[i].forEach(e => show(e, t, a, b));
+    const T = { tap1: 3.6, scroll: 8.3, end: 10.3 }, D = 4.3; // D matches the site's own repaint on a phone: one tap, played out in full
+    return { length: 15, start: "painting", seek(t, act) {
+      for (const [i, a, b] of [[0, -1, 3.35], [1, 3.4, 8.15], [2, 8.2, 99]]) says[i].forEach(e => show(e, t, a, b));
       if (t < T.tap1) { if (!did("c0")) setColour("aloe"); roll(clamp((t + 0.3) / 2.1)); }
       if (t >= T.tap1 && !did("a")) { act.push({ click: '[data-colour="algoa"]' }); under.style.background = C.aloe; under.style.color = "#fff"; setColour("algoa"); }
       if (t >= T.tap1) roll(clamp((t - T.tap1 - 0.07) / D));
       if (t > 2.9 && t < T.tap1 + 0.6) tapAt(t, T.tap1, ph, '[data-colour="algoa"]');
-      const s = ph.base ??= Math.max(ph.f.contentDocument.querySelector(".sample").offsetHeight, top(ph, ".chips") + ph.f.contentDocument.querySelector(".chips").offsetHeight + 12 - L[3]), a = top(ph, "#sv-inside", 80), b = top(ph, "#sv-doors", 80); go(ph, t < T.scroll ? s : s + io((t - T.scroll) / 0.6) * (a - s) + io((t - T.scroll - 1.4) / 0.7) * (b - a));
+      const s = ph.base ??= Math.max(ph.f.contentDocument.querySelector(".sample").offsetHeight, top(ph, ".chips") + ph.f.contentDocument.querySelector(".chips").offsetHeight + 12 - L[3]), a = top(ph, "#sv-inside", 80), b = top(ph, "#sv-doors", 80); go(ph, t < T.scroll ? s : s + io((t - T.scroll) / 0.6) * (a - s) + io((t - T.scroll - 1.1) / 0.7) * (b - a));
       endAt(end, t, T.end);
-    }, sounds: [["roll", 0, 1.8, 3], ["tap", T.tap1], ["roll", T.tap1 + 0.07, D, 3], ["swish", T.scroll], ["swish", T.scroll + 1.4], ["end", T.end], ["pop", T.end + 0.8], ["pop", T.end + 1.25]] };
+    }, sounds: [["roll", 0, 1.8, 3], ["tap", T.tap1], ["roll", T.tap1 + 0.07, D, 3], ["swish", T.scroll], ["swish", T.scroll + 1.1], ["end", T.end], ["pop", T.end + 0.8], ["pop", T.end + 1.25]] };
   },
   // 2. VIDEO: the quote writes itself
   "2-quote-writes-itself": () => {
@@ -101,8 +101,8 @@ const ADS = {
     const says = ["Your customer taps.", "The message writes itself.", "You get a quote you can answer."].map(s => both(`<div class="say">${s}</div>`));
     const ph = phone(L[0], L[1], L[2], L[3], "/?colour=algoa#quote"); const bub = el(`<div id="bubble" style="left:${B[0]}px;top:${B[1]}px;width:${B[2]}px"></div>`, root); tapEl();
     kicker() || both(`<p class="note" style="bottom:42px">${MADE}</p>`); const end = offerEnd();
-    const steps = [["job", "Outside walls", 1.15], ["size", "The whole house", 2.55], ["suburb", "Walmer", 3.9], ["timing", "As soon as you can", 5.65], ["name", "Thandi", 7.0]], E2 = 11.2; let lines = 0, popAt = -9;
-    return { length: 14.6, start: "quote", seek(t, act) {
+    const steps = [["job", "Outside walls", 1.15], ["size", "The whole house", 2.55], ["suburb", "Walmer", 3.9], ["timing", "As soon as you can", 5.65], ["name", "Thandi", 7.0]], E2 = 10.4; let lines = 0, popAt = -9;
+    return { length: 15, start: "quote", seek(t, act) {
       for (const [i, a, b] of [[0, -1, 3.15], [1, 3.2, 7.95], [2, 8.0, 99]]) says[i].forEach(e => show(e, t, a, b));
       const d = ph.f.contentDocument, y0 = top(ph, "#q-job", 130), y1 = top(ph, "#q-timing", 330); go(ph, y0 + io((t - 3.1) / 0.6) * (y1 - y0) * 0.6 + io((t - 4.7) / 0.6) * (y1 - y0) * 0.4);
       for (const [id, v, at] of steps) { const i = d.querySelector("#q-" + id); let want = t >= at ? v : ""; if (i.tagName === "INPUT" && t >= at) want = v.slice(0, Math.ceil((t - at) / 0.075)); if (i.value !== want) { i.value = want; i.dispatchEvent(new Event("input", { bubbles: true })); } }

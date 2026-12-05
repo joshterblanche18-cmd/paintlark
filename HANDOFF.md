@@ -6,8 +6,9 @@ Last updated: 5 December 2026 (session 2, in progress).
 
 ## START HERE
 - **Done in session 2:** all 73 new pictures are on the site and the live preview (floor line, door patches and tin names fixed), tests pass here and live. The colour-change roller is 3 seconds slower (Josh: so people see the whole change). The research and a price recommendation are in `docs/ADS-RESEARCH.md`. Rough versions of the two creative videos are in `ads/rough/` (not in git), with the new realistic phone.
-- **Waiting on Josh:** the price (R4 500 recommended), his go-ahead on the two rough videos, and a voice for the narrated videos (see section b).
-- **Josh's latest ask:** make every video a little longer, with longer holds. Keep each at about 15 seconds or less so Stories play it in one go.
+- **Voice chosen:** Josh picked **Leah, 10% quicker** (Microsoft's South African English voice `en-ZA-LeahNeural`) on 5 December 2026. His listening samples were made with the free Edge reading voice, which Josh allowed for samples only. **It must not go in the ads.** The real clips must come from a paid Microsoft Azure Speech account (Azure's terms allow commercial use on the paid tier; our lines cost well under R1). Josh has to open that account (it needs his card). Then make one clip per line in `ads/narration.json` into `ads/voice/<id>.wav` (silence trimmed, same voice, 10% quicker), and `npm run ads` puts them on videos 1 and 2 with the music ducked under the voice. Until those files exist, the videos are made without a voice. `VOICE_DIR=ads/voice-samples/lines/trim node ads/make.mjs 1- story` makes a rough cut with the sample voice (not in git).
+- **Waiting on Josh:** the price (R4 500 recommended), his go-ahead on the rough videos in `ads/rough/` (not in git), and the Azure account.
+- **Josh's ask, done in the roughs:** every video a little longer, with longer holds, but 15 seconds at most so Stories play it in one go.
 - `ads/final/` still holds the FIRST five ads. Don't run them. `npm run ads` remakes everything, including the new videos 6 and 7.
 
 ## a. Where things stand
@@ -15,10 +16,10 @@ Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh 
 
 | Part | State |
 |---|---|
-| **Sample website** for Paintlark, a made-up painting company | **Built, tested and live** at https://preview.paintlark.pages.dev, hidden from Google. The better pictures are still to come (see START HERE) |
+| **Sample website** for Paintlark, a made-up painting company | **Built, tested and live** at https://preview.paintlark.pages.dev, hidden from Google, with the fixed pictures |
 | **Ad-making tools** (`ads/`) | **Working** |
 | **First version of five ads** | Made, but from before Josh's new direction. Kept as a starting point. **Don't run them yet** |
-| **Research** | Meta's rules, sizes and some costs: done. What makes ads catchy, and prices: **not started**. See `docs/ADS-RESEARCH.md` |
+| **Research** | Done, with a price recommendation (R4 500 once-off, Josh decides). See `docs/ADS-RESEARCH.md`. Meta's Ad Library needs a Facebook login, so it wasn't looked at |
 | **Publishing** | Nothing is published, no ad account was opened, no money was spent |
 
 ## b. What Josh has asked for, for the ads
@@ -33,7 +34,7 @@ So:
 - **The quality:** finished, professional ads, not screenshots with text on top. Smooth motion, text that reads easily on a phone, and a first second that works with the sound off. A few excellent ads are better than many average ones.
 - **The skills:** read `website-creation`. Also look at `scroll-craft:scroll-craft`, `example-skills:frontend-design` and `example-skills:canvas-design`. Where a skill clashes with Josh's rules, his rules win.
 
-### Added later the same night (Josh, in the Bennett chat). None of this is started
+### Added later the same night (Josh, in the Bennett chat). Rough versions of all of it were made in session 2 (see START HERE)
 - **A narrator on two videos:** "we need to work on the videos maybe 2 with ai voice narrrator". Read as: put an AI voice on the two videos that exist. Told to Josh: a natural South African accent; samples of a few voices reading the same script FIRST; nothing goes on a video until he picks one; the words stay on screen. Check that the voice may be used in paid ads and whether Meta wants AI voices labelled. Ask before paying for a voice. First scripts (he hasn't approved or changed them):
   - Video 1: "This website paints itself. Tap a colour, and everything changes. What could yours do? We're Tarnfield. We build one-page websites for South African businesses, and we set them up for you. Message us on WhatsApp."
   - Video 2: "Your customer taps a few answers, and the WhatsApp message writes itself. You get a quote request you can actually answer. One-page websites, set up for you, by Tarnfield. Message us on WhatsApp."
