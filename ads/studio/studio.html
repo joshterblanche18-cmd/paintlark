@@ -10,8 +10,15 @@
 .say small { display: block; font-size: .42em; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; margin-top: .55em; text-wrap: balance; }
 .note { position: absolute; left: var(--x); right: var(--x); font-weight: 700; font-size: 25px; line-height: 1.25; letter-spacing: -.005em; } .note svg { height: 38px; vertical-align: -9px; margin-right: 12px; }
 #roller { position: absolute; left: 0; top: 0; visibility: hidden; transform-origin: 50% 18%; filter: drop-shadow(22px 30px 22px rgb(0 0 0 / .3)); }
-.phone { position: absolute; background: #0c0c0c; border-radius: 74px; padding: 15px; box-shadow: 0 40px 90px rgb(0 0 0 / .38), 0 0 0 2px rgb(255 255 255 / .16) inset; transform-origin: 50% 50%; }
-.phone > div { position: relative; overflow: hidden; border-radius: 60px; background: #fff; width: 100%; height: 100%; }
+.phone { position: absolute; border-radius: var(--r); padding: var(--fr); transform-origin: 50% 50%; background: linear-gradient(140deg,#f4f5f7 0%,#a3a6ab 14%,#e8e9eb 30%,#74777c 50%,#dcdee1 68%,#8d9095 85%,#f0f1f3 100%); box-shadow: 0 1px 0 1px rgb(255 255 255 / .55) inset, 0 -1px 0 1px rgb(0 0 0 / .25) inset, 0 70px 100px -34px rgb(0 0 0 / .55), 0 30px 50px -20px rgb(0 0 0 / .35), 0 6px 14px rgb(0 0 0 / .22); }
+.phone .btn { position: absolute; width: calc(var(--fr) * 1.6); border-radius: 4px; background: linear-gradient(90deg,#6d7075,#e7e8ea 45%,#9a9da2); } .phone .btn.l { left: calc(var(--fr) * -1.25); } .phone .btn.r { right: calc(var(--fr) * -1.25); }
+.phone .bezel { height: 100%; border-radius: calc(var(--r) - var(--fr)); background: #030303; padding: var(--bz); box-shadow: 0 0 0 1.5px #1c1c1e inset; }
+.phone .scr { position: relative; overflow: hidden; height: 100%; border-radius: calc(var(--r) - var(--fr) - var(--bz)); background: #111; isolation: isolate; }
+.phone .sb { position: absolute; left: 0; right: 0; top: 0; height: var(--sb); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 8.5% 0 11.5%; color: var(--sbc, #fff); background: var(--sbg, #111); font: 600 calc(var(--sb) * .37)/1 "Instrument Sans", sans-serif; }
+.phone .sb svg { height: calc(var(--sb) * .25); margin-left: calc(var(--sb) * .11); }
+.phone .view { position: absolute; left: 0; right: 0; top: var(--sb); bottom: 0; overflow: hidden; background: #fff; }
+.phone .isl { position: absolute; z-index: 4; top: calc(var(--sb) * .19); left: 50%; width: 31%; height: calc(var(--sb) * .64); margin-left: -15.5%; border-radius: 99px; background: radial-gradient(circle at 80% 50%, #1d2633 0 8%, #090c11 9% 14%, #000 15%); }
+.phone .glare { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / .14) 0%, rgb(255 255 255 / .05) 26%, rgb(255 255 255 / 0) 40%); }
 .laptop { position: absolute; } .laptop .lid { background: #0c0c0c; border-radius: 26px 26px 0 0; padding: 18px 18px 22px; box-shadow: 0 36px 90px rgb(0 0 0 / .35); } .laptop .lid > div { position: relative; overflow: hidden; border-radius: 10px; background: #fff; }
 .laptop .base { height: 26px; margin: 0 -62px; border-radius: 4px 4px 26px 26px; background: linear-gradient(#d9dbde, #9b9ea3); position: relative; } .laptop .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 190px; height: 10px; margin-left: -95px; border-radius: 0 0 12px 12px; background: #8a8d92; }
 iframe { border: 0; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; }
@@ -20,6 +27,14 @@ iframe { border: 0; position: absolute; left: 0; top: 0; transform-origin: 0 0; 
 #end { background: #100d0a; color: #f5f5f7; opacity: 0; } #end .in { position: absolute; left: var(--x); right: var(--x); top: var(--endtop); }
 #end svg { display: block; height: 170px; margin-left: -8px; } #end h2 { font-weight: 900; font-size: var(--efs); line-height: .97; letter-spacing: -.035em; margin-top: 44px; text-wrap: balance; } #end p { font-weight: 700; font-size: 40px; line-height: 1.3; margin-top: 34px; color: #cfcac4; } #end p b { color: #f2c230; }
 .brand { position: absolute; display: flex; align-items: center; gap: 16px; font-weight: 900; font-size: 44px; letter-spacing: -.03em; } .brand svg { height: 58px; }
+.mk { width: 390px; flex: none; overflow: hidden; } .strip { position: absolute; left: 0; top: 0; display: flex; transform-origin: 0 0; }
+.offer { position: absolute; left: var(--x); right: var(--x); color: #fff; } .offer .logo { display: flex; align-items: center; gap: 22px; font-weight: 900; font-size: 88px; letter-spacing: -.04em; transform-origin: 12% 55%; } .offer .logo svg { height: 150px; }
+.offer h2 { font-weight: 900; font-size: var(--efs); line-height: .97; letter-spacing: -.035em; margin-top: 40px; text-wrap: balance; }
+.offer .deal { display: inline-block; margin-top: 36px; font-weight: 900; font-size: 50px; letter-spacing: -.02em; background: #f2c230; color: #111; padding: 14px 26px; border-radius: 16px; transform-origin: 30% 50%; }
+.offer .wa { display: flex; align-items: center; gap: 18px; width: fit-content; margin-top: 34px; background: #25d366; color: #05301a; font-weight: 900; font-size: 46px; letter-spacing: -.02em; padding: 24px 40px 24px 30px; border-radius: 99px; box-shadow: 0 20px 40px rgb(0 0 0 / .28); } .offer .wa svg { height: 56px; }
+.offer small { display: block; font-weight: 700; font-size: 30px; margin-top: 26px; opacity: .8; }
+#scraper { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; filter: drop-shadow(16px 26px 18px rgb(0 0 0 / .38)); z-index: 6; }
+.flake { position: absolute; left: 0; top: 0; z-index: 5; } .curl { position: absolute; left: 0; top: 0; z-index: 5; border-radius: 14px; background: linear-gradient(180deg,#5f594c,#e6dfcc 36%,#bdb39b 62%,#5a5446); box-shadow: 0 10px 12px rgb(0 0 0 / .32); }
 </style>
 <style>@font-face { font-family: "Instrument Sans"; font-weight: 600; src: url(/fonts/instrument-sans-latin-600-normal.woff2); }</style></head>
 <body><div id="ad"></div><script type="module" src="/__ads/studio.js"></script></body></html>

@@ -81,7 +81,7 @@ async function pick(id) {
   await Promise.all([setRoom(roomUnder, before), rollerImg.decode().catch(() => {})]); if (me !== run) return;
   under.classList.add("on-colour"); coat.style.clipPath = "inset(0 100% 0 0)"; roller.src = rollerImg.src;
   await setRoom(roomCoat, id); if (me !== run) return;
-  scenes.filter(i => i.dataset.near).forEach(repaintScene); await paint(tallMq.matches ? 1300 : 1700);
+  scenes.filter(i => i.dataset.near).forEach(repaintScene); await paint(tallMq.matches ? 4300 : 4700); // slow enough to watch the whole wall change (Josh: 3 seconds slower)
 }
 $$(".chip").forEach(b => {
   b.addEventListener("click", () => pick(b.dataset.colour));

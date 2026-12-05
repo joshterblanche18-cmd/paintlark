@@ -6,12 +6,12 @@
 import { chromium } from "@playwright/test"; import { spawn, execFileSync } from "node:child_process"; import { mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs"; import { extname } from "node:path"; import { soundtrack } from "./sound.mjs";
 const args = process.argv.slice(2), at = args.find(a => a.startsWith("at="))?.slice(3).split(",").map(Number), [which = "", size = ""] = args.filter(a => !a.startsWith("at="));
 const SIZES = { feed: [1080, 1350], story: [1080, 1920], square: [1080, 1080] }, FPS = 30, PORT = 4697;
-const LIST = ["1-paints-itself", "2-quote-writes-itself", "3-fresh-coat", "4-on-their-phone", "5-local"].filter(a => a.startsWith(which));
+const LIST = ["1-paints-itself", "2-quote-writes-itself", "3-fresh-coat", "4-on-their-phone", "5-local", "6-big-roller", "7-peel-off"].filter(a => a.startsWith(which));
 mkdirSync("ads/final", { recursive: true }); mkdirSync("ads/check", { recursive: true });
 const srv = spawn("node", ["scripts/serve.mjs", String(PORT)], { stdio: "ignore" }); await new Promise(r => setTimeout(r, 600)); const b = await chromium.launch();
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".woff2": "font/woff2" };
 try { for (const ad of LIST) for (const [fmt, [w, h]] of Object.entries(SIZES)) {
-  const video = /^[12]-/.test(ad); if (size && size !== fmt) continue; if (video && fmt === "square" && size !== "square") continue;
+  const video = /^[1267]-/.test(ad); if (size && size !== fmt) continue; if (video && fmt === "square" && size !== "square") continue;
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 4 / 3 }), p = await c.newPage(); p.on("pageerror", e => console.log("ERR", ad, fmt, e.message));
   await p.route("**/__ads/**", r => { const f = "ads/studio/" + new URL(r.request().url()).pathname.split("/").pop(); r.fulfill({ body: readFileSync(f), contentType: TYPES[extname(f)] }); });
   await p.clock.install(); await p.goto(`http://localhost:${PORT}/__ads/studio.html?ad=${ad}`); await p.waitForFunction("window.ready", null, { polling: 50 }).catch(async () => { for (let i = 0; i < 100 && !(await p.evaluate("window.ready")); i++) await p.waitForTimeout(50); });

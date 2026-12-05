@@ -2,18 +2,13 @@
 
 Single source of truth. Written for a reader with no memory of earlier chats. No secrets here.
 
-Last updated: 5 December 2026 (session 1, stopped part-way on Josh's word: "save here and we carry on tomorrow").
+Last updated: 5 December 2026 (session 2, in progress).
 
-## START HERE: finish the new pictures
-The site works and is live, but three flaws were found in its pictures: a straight line in the floor in the middle of the room, patches on the front door, and paint tins with the name cut off. **They are fixed in `render/scenes.js`, but the new pictures are only partly made.** The site, the live preview and the ads still show the OLD pictures.
-
-The new ones already made are in `render/out/` on this computer (not in git). 49 of 73 are there. The 24 missing ones are all room pictures. To finish, in Git Bash in this folder:
-1. `bash render/all.sh` (the same as `npm run render`) makes only the missing ones, about 15 minutes. Run it in the background.
-2. Only when all 73 are there: `npm run images`, `npm run build`, `npm run brand`. **Not before:** `npm run images` empties `site/img/` first, so a half set would leave holes in the site.
-3. Look at the room (wide and tall, day and night), the front door, the deck and the tins. The plants moved a little, so check that the words are still easy to read.
-4. `npx playwright test`, then `npm run deploy:preview`, then test the live copy.
-5. `npm run ads`, so the ad files match the new pictures and the tools are proven to work.
-6. Commit, and take this section out.
+## START HERE
+- **Done in session 2:** all 73 new pictures are on the site and the live preview (floor line, door patches and tin names fixed), tests pass here and live. The colour-change roller is 3 seconds slower (Josh: so people see the whole change). The research and a price recommendation are in `docs/ADS-RESEARCH.md`. Rough versions of the two creative videos are in `ads/rough/` (not in git), with the new realistic phone.
+- **Waiting on Josh:** the price (R4 500 recommended), his go-ahead on the two rough videos, and a voice for the narrated videos (see section b).
+- **Josh's latest ask:** make every video a little longer, with longer holds. Keep each at about 15 seconds or less so Stories play it in one go.
+- `ads/final/` still holds the FIRST five ads. Don't run them. `npm run ads` remakes everything, including the new videos 6 and 7.
 
 ## a. Where things stand
 Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh and Cam). He wants to advertise it on Facebook and Instagram, without using any real business's name.

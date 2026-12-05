@@ -13,6 +13,9 @@ export function soundtrack(len, events) {
     if (kind === "tap") add(t, 0.12, x => 0.34 * Math.exp(-x * 48) * Math.sin(6.28318 * (620 - 1900 * x) * x));
     if (kind === "key") add(t, 0.03, x => rnd() * 0.06 * Math.exp(-x * 220), 0.1);
     if (kind === "sent") { pluck(t, 880, 0.16, 0, 0.5); pluck(t + 0.09, 1318.5, 0.16, 0, 0.7); }
+    if (kind === "pop") add(t, 0.22, x => 0.42 * Math.exp(-x * 22) * Math.sin(6.28318 * (240 + 520 * Math.exp(-x * 30)) * x) + (x < 0.004 ? rnd() * 0.2 : 0));
+    if (kind === "crack") for (let j = 0; j < 7; j++) add(t + j * 0.045 + (j % 3) * 0.02, 0.05, x => rnd() * 0.22 * Math.exp(-x * 140), (j % 2 ? 0.3 : -0.3));
+    if (kind === "scrape") { let a = 0, b2 = 0; add(t, d, x => { const q = x / d; a += 0.5 * (rnd() - a); b2 += 0.2 * (a - b2); return (a - b2) * 0.55 * Math.sin(Math.PI * q) ** 0.5 * (0.55 + 0.45 * Math.sin(x * 2 * Math.PI * 38)); }, 0.1); }
     if (kind === "end") [62, 69, 74, 78].forEach((m, i) => pluck(t + i * 0.07, hz(m), 0.15, (i - 1.5) / 3, 2.4));
   }
   let peak = 0; for (let i = 0; i < n; i++) { const o = Math.min(1, i / 600) * Math.min(1, (n - i) / (SR * 0.5)); L[i] = Math.tanh(L[i] * 1.5 * o); R[i] = Math.tanh(R[i] * 1.5 * o); peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
