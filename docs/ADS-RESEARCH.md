@@ -14,7 +14,7 @@ Read on 4 and 5 December 2026. Written so nobody has to look it up twice. Each p
 4. **Clicks are cheap here.** About R3 to R5 a click. Facebook-wide click rates are about 1% to 2.5%. (Indicative.)
 5. **An enquiry comes from a fast, easy next step.** A tap that opens WhatsApp with a message already typed, and an answer within minutes. (Sales studies, mostly from companies selling sales tools. Indicative, but the direction is clear.)
 6. **One-page websites in South Africa** go from about R1 400 (template, cheap hosting) to R15 000 (agency). Most quotes for a proper one-pager are R4 000 to R10 000.
-7. **My price recommendation: R4 500 once-off,** with no monthly fee. Reasons in the price section below. Josh decides.
+7. **Price, decided by Josh:** R2 999 launch price for the first 10 clients, then R3 500, no monthly fee. (I had recommended R4 500; reasons below.)
 
 ## What makes a Facebook ad catchy
 
@@ -80,7 +80,14 @@ Looked up 5 December 2026. Mostly from web designers' own pages, so they may be 
 
 So there are three groups: **template sites at R1 400 to R2 000**, **proper small-studio one-pagers at R4 000 to R10 000**, and **agencies at R10 000 and up**. Many cheap offers come with a monthly fee later.
 
-## Recommended price: R4 500 once-off (Josh decides)
+## Josh's decision (5 December 2026): R2 999 launch deal, then R3 500
+
+Josh's words: "2999 deal from 3500". In the ads it reads: **"R2 999 launch price. For our first 10 clients, then R3 500. No monthly fees."**
+- Written that way to stay honest under the Consumer Protection Act: Tarnfield hasn't sold at R3 500 yet, so the ads don't say "was R3 500". They say the deal has a limit and what the price is after it.
+- The "first 10 clients" limit was chosen while building. Josh can change it (a date works too), but the limit must be real: after 10 clients, the price goes up and the ads change.
+- What's included is the same as below. Agree it with Cam.
+
+## Recommended price, before Josh decided: R4 500 once-off
 
 **What it would include:** one page built by hand for their business, with their services, photos, a WhatsApp button and quote message, their map and hours, working on phones, fast, and set live on their own free hosting with their domain connected. Two rounds of changes. No monthly fee. They pay for their own .co.za domain (about R100 a year). Half up front, half before it goes live.
 

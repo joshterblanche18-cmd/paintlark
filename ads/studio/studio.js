@@ -46,7 +46,8 @@ const MOCK = {
   yours: vh => `<div class="mk" style="height:${vh}px;background:#f1f1f1;color:#9a9a9a;font:600 15px 'Instrument Sans';padding:18px 22px"><div style="display:flex;justify-content:space-between"><span style="width:120px;height:26px;border-radius:8px;background:#dcdcdc"></span><span style="width:64px;height:32px;border-radius:99px;background:#dcdcdc"></span></div><div style="margin-top:34px;height:300px;border:4px dashed #c4c4c4;border-radius:26px;display:grid;place-items:center;text-align:center;font:900 34px/1.05 SG;letter-spacing:-1px;color:#a9a9a9">YOUR<br>BUSINESS<br>HERE</div>${[300, 340, 220].map(w => `<div style="margin-top:18px;width:${w}px;height:18px;border-radius:9px;background:#dcdcdc"></div>`).join("")}<div style="margin-top:26px;width:200px;height:52px;border-radius:99px;background:#d2d2d2"></div></div>`,
 };
 // What the offer says. The price goes in only once Josh has chosen it.
-const PRICE = "R4 500", OFFER = "One-page websites, built and set up for you.", DEAL = `${PRICE} once-off. No monthly fees.`;
+// Josh, 5 December 2026: R2 999 as a launch deal, R3 500 after it. Honest wording (Consumer Protection Act): the deal has a real limit and the later price is stated, not a made-up "was" price.
+const PRICE = "R2 999", LATER = "R3 500", OFFER = "One-page websites, built and set up for you.", DEAL = `<b>${PRICE}</b> launch price<span>For our first 10 clients, then ${LATER}. No monthly fees.</span>`;
 const WA = `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c5 0 9 3.4 9 7.7s-4 7.7-9 7.7c-1 0-2-.1-2.9-.4L4.5 20.5l1.1-3.8C4 15.3 3 13.1 3 10.7 3 6.4 7 3 12 3Z"/></svg>`; // a plain chat bubble, not WhatsApp's logo
 function laptop(x, y, w, url, vw = 1280, vh = 800) { const iw = w - 36, l = el(`<div class="laptop" style="left:${x}px;top:${y}px;width:${w}px"><div class="lid"><div style="height:${vh * iw / vw}px"></div></div><div class="base"></div></div>`, root); l.f = screen(l.querySelector(".lid > div"), vw, vh, iw, url); return l; }
 const inside = (p, sel) => { const r = p.f.contentDocument.querySelector(sel).getBoundingClientRect(); return [p.x + (r.x + r.width / 2) * p.s, p.y + (r.y + r.height / 2) * p.s]; };
@@ -185,8 +186,8 @@ const ADS = {
     const bw = SW * s * 1.18, scr = el(`<svg id="scraper" viewBox="0 0 200 330" style="width:${bw}px;height:${bw * 1.65}px"><defs><linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#8e949b"/><stop offset=".45" stop-color="#eef1f4"/><stop offset=".7" stop-color="#b5bbc2"/><stop offset="1" stop-color="#7b8188"/></linearGradient><linearGradient id="hd" x1="0" x2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect x="70" y="0" width="60" height="150" rx="26" fill="url(#hd)"/><rect x="62" y="140" width="76" height="34" rx="8" fill="#c9a227"/><path d="M60 172H140L196 326H4Z" fill="url(#bl)"/><path d="M4 326H196" stroke="#fff" stroke-width="3" opacity=".7"/></svg>`, root);
     const S0 = 2.7, SD = 1.2, GAP = 1.45, CUT = S0 + (N - 1) * GAP + SD, at = i => S0 + i * GAP, line = (i, t) => io((t - at(i)) / SD) * (vh + 24) - 12;
     const cx = i => ph.x + (i + 0.5) * SW * s, place = (x, y, r) => { scr.style.transform = `translate(${x - bw / 2}px, ${y - bw * 1.65}px) rotate(${r}deg)`; };
-    const end = el(`<div class="fill" id="end"><div class="offer" style="top:${{ story: 380, feed: 140, square: 70 }[F]}px"><div class="logo">${MARK("#f5f5f7", "#f2c230")}<span>Tarnfield</span></div><h2>${OFFER}</h2><div class="deal">${DEAL}</div><div class="wa">${WA}<span>Message us on WhatsApp</span></div></div></div>`, root);
-    if (F === "story") [under, coat, end].forEach(l => el(`<div class="note" style="top:276px;color:${l === under ? "#2a2520" : "#fff"}">${MADE}</div>`, l)); else [under, coat, end].forEach(l => el(`<div class="note" style="bottom:40px;text-align:center;color:${l === under ? "#2a2520" : "#fff"}">${MADE}</div>`, l));
+    const end = offerEnd();
+    if (F === "story") [under, coat].forEach(l => el(`<div class="note" style="top:276px;color:${l === under ? "#2a2520" : "#fff"}">${MADE}</div>`, l)); else [under, coat].forEach(l => el(`<div class="note" style="bottom:40px;text-align:center;color:${l === under ? "#2a2520" : "#fff"}">${MADE}</div>`, l));
     const E = 10.0, back = x => 1 + 2.6 * (x - 1) ** 3 + 1.6 * (x - 1) ** 2;
     return { length: 14.6, start: "done", run: 2700, seek(t) {
       show(s1, t, -1, S0 - 0.05); show(s2, t, S0, CUT + 0.1); show(s3, t, CUT + 0.2);
@@ -205,8 +206,7 @@ const ADS = {
         else { const i = Math.min(N - 1, Math.floor((t - S0) / GAP)), inn = t - at(i); if (inn <= SD) place(cx(i), ph.y + line(i, t) * s, -18 + jig); else { const k = io((inn - SD) / (GAP - SD)); place(cx(i) + (cx(i + 1) - cx(i)) * k, ph.y + (vh * s + 10) * (1 - k) - 90 * Math.sin(k * Math.PI), -18 - 10 * Math.sin(k * Math.PI)); } } }
       coat.style.clipPath = `inset(${(1 - io((t - CUT - 0.05) / 0.55)) * 100}% 0 0 0)`;
       const a = 0, b = top(ph, "#sv-inside", 80); go(ph, a + io((t - CUT - 1.1) / 1.0) * (b - a));
-      end.style.opacity = clamp((t - E) / 0.3); const o = end.querySelector(".offer"), lg = o.querySelector(".logo"), k = clamp((t - E - 0.1) / 0.5); lg.style.transform = `scale(${0.4 + 0.6 * back(k)})`;
-      show(o.querySelector("h2"), t, E + 0.35); const d = o.querySelector(".deal"), kd = clamp((t - E - 0.8) / 0.45); d.style.opacity = clamp(kd * 4); d.style.transform = `rotate(-2deg) scale(${0.4 + 0.6 * back(kd)})`; show(o.querySelector(".wa"), t, E + 1.25);
+      endAt(end, t, E);
     }, sounds: [["crack", 0.8], ["crack", 1.4], ["swish", S0 - 0.45], ...[0, 1, 2].map(i => ["scrape", at(i), SD]), ["swish", CUT + 0.05], ["swish", CUT + 1.1], ["end", E], ["pop", E + 0.8], ["pop", E + 1.25]] };
   }
 };
