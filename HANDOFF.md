@@ -24,6 +24,7 @@ Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh 
 | **Sample website** for Paintlark, a made-up painting company | **Built, tested and live** at https://preview.paintlark.pages.dev, hidden from Google, with the fixed pictures |
 | **Ad-making tools** (`ads/`) | **Working** |
 | **Finished ads** | Seven ads in `ads/final/`, all selling the one-page offer with the price, with the realistic phone. Videos 1 and 2 have a calm woman's voice (Kokoro, licensed for ads) |
+| **Facebook cover** | `ads/final/tarnfield-facebook-cover.png` (1640x720, Josh asked 5 December 2026): Tarnfield, "Websites and apps that bring in work.", websites, online bookings, online shops, apps and tools, Port Elizabeth and tarnfieldstudio.com, in the colours of tarnfieldstudio.com. Edit `ads/cover/cover.html`, then `node ads/cover/make.mjs` (it also writes phone and computer crops to `ads/cover/check/`). Words stay in the middle because phones cut the sides and computers the top and bottom; the bottom-left corner stays empty for the profile picture. No price on it, so it needn't change after the 10th client |
 | **Research** | Done, see `docs/ADS-RESEARCH.md`. Josh chose the price. Meta's Ad Library needs a Facebook login, so it wasn't looked at |
 | **Publishing** | Nothing is published, no ad account was opened, no money was spent |
 
