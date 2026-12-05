@@ -2,15 +2,19 @@
 
 Single source of truth. Written for a reader with no memory of earlier chats. No secrets here.
 
-Last updated: 5 December 2026 (session 2, in progress).
+Last updated: 5 December 2026 (end of session 2).
 
 ## START HERE
-- **Done in session 2:** all 73 new pictures are on the site and the live preview (floor line, door patches and tin names fixed), tests pass here and live. The colour-change roller is 3 seconds slower (Josh: so people see the whole change). The research and a price recommendation are in `docs/ADS-RESEARCH.md`. Rough versions of the two creative videos are in `ads/rough/` (not in git), with the new realistic phone.
-- **Voice chosen:** Josh picked **Leah, 10% quicker** (Microsoft's South African English voice `en-ZA-LeahNeural`) on 5 December 2026. His listening samples were made with the free Edge reading voice, which Josh allowed for samples only. **It must not go in the ads.** The real clips must come from a paid Microsoft Azure Speech account (Azure's terms allow commercial use on the paid tier; our lines cost well under R1). Josh has to open that account (it needs his card). Then make one clip per line in `ads/narration.json` into `ads/voice/<id>.wav` (silence trimmed, same voice, 10% quicker), and `npm run ads` puts them on videos 1 and 2 with the music ducked under the voice. Until those files exist, the videos are made without a voice. `VOICE_DIR=ads/voice-samples/lines/trim node ads/make.mjs 1- story` makes a rough cut with the sample voice (not in git).
-- **Price decided:** R2 999 launch price for the first 10 clients, then R3 500, no monthly fees (Josh: "2999 deal from 3500"). On every end card. See `docs/ADS-RESEARCH.md`.
-- **Waiting on Josh:** his go-ahead on the rough videos in `ads/rough/` (not in git), and the Azure account.
-- **Josh's ask, done in the roughs:** every video a little longer, with longer holds, but 15 seconds at most so Stories play it in one go.
-- `ads/final/` still holds the FIRST five ads. Don't run them. `npm run ads` remakes everything, including the new videos 6 and 7.
+**The finished ads are in `ads/final/`** (open `ads/LOOK-AT-THE-ADS.html`), with their words in `ads/AD-TEXT.md` and the plain guide in `ads/SETUP-GUIDE.md`. Josh said "Yes, finish them" to the rough videos on 5 December 2026. **Nothing is published and no money is spent.** Publishing needs Josh's clear yes, and he types in any payment details.
+
+Still open:
+1. **Leah's licensed voice for videos 1 and 2.** Josh picked **Leah, 10% quicker** (Microsoft's South African English voice `en-ZA-LeahNeural`). His listening samples came from the free Edge reading voice, which he allowed for samples only: **never put those in an ad.** The real clips must come from a paid Microsoft Azure Speech resource (the paid tier allows commercial use; our lines cost well under R1). Josh has to open that account (it needs his card); see step 7 in `ads/SETUP-GUIDE.md`. Then make one clip per line in `ads/narration.json` into `ads/voice/<id>.wav` (silence trimmed, 10% quicker), and `npm run ads` puts them on videos 1 and 2 with the music ducked under the voice. Without those files the videos have music only, which works because every word is on screen. `VOICE_DIR=ads/voice-samples/lines/trim node ads/make.mjs 1- story` makes a rough cut with the sample voice, for listening only (`ads/voice-samples/` and `ads/rough/` aren't in git).
+2. **The Facebook Page, ad account and WhatsApp Business.** Josh has a separate chat called "Tarnfield Meta Business setup" that nobody here has read. Ask him whether they're ready.
+3. **Where to run it, and the budget.** Suggestions in `ads/SETUP-GUIDE.md`: WhatsApp, Gqeberha plus 40 km, R100 a day for 14 days.
+
+**The price** (Josh, 5 December 2026, "2999 deal from 3500"): **R2 999 launch price for the first 10 clients, then R3 500, no monthly fees.** Every ad says the limit, so it isn't a made-up "was" price (Consumer Protection Act). After the 10th client, change `PRICE` and `LATER` in `ads/studio/studio.js` and the words in `ads/text.mjs`, then remake.
+
+**Other things Josh asked for in session 2, all done:** the colour-change roller on the site is 3 seconds slower (4.3 s on a phone, 4.7 s on a laptop) so people see the whole change; every video is a little longer, with longer holds, but 15 seconds at most so Stories play it in one go.
 
 ## a. Where things stand
 Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh and Cam). He wants to advertise it on Facebook and Instagram, without using any real business's name.
@@ -19,8 +23,8 @@ Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh 
 |---|---|
 | **Sample website** for Paintlark, a made-up painting company | **Built, tested and live** at https://preview.paintlark.pages.dev, hidden from Google, with the fixed pictures |
 | **Ad-making tools** (`ads/`) | **Working** |
-| **First version of five ads** | Made, but from before Josh's new direction. Kept as a starting point. **Don't run them yet** |
-| **Research** | Done, with a price recommendation (R4 500 once-off, Josh decides). See `docs/ADS-RESEARCH.md`. Meta's Ad Library needs a Facebook login, so it wasn't looked at |
+| **Finished ads** | Seven ads in `ads/final/`, all selling the one-page offer with the price, with the realistic phone. Videos 1 and 2 wait for the licensed voice (see START HERE) |
+| **Research** | Done, see `docs/ADS-RESEARCH.md`. Josh chose the price. Meta's Ad Library needs a Facebook login, so it wasn't looked at |
 | **Publishing** | Nothing is published, no ad account was opened, no money was spent |
 
 ## b. What Josh has asked for, for the ads
@@ -35,7 +39,7 @@ So:
 - **The quality:** finished, professional ads, not screenshots with text on top. Smooth motion, text that reads easily on a phone, and a first second that works with the sound off. A few excellent ads are better than many average ones.
 - **The skills:** read `website-creation`. Also look at `scroll-craft:scroll-craft`, `example-skills:frontend-design` and `example-skills:canvas-design`. Where a skill clashes with Josh's rules, his rules win.
 
-### Added later the same night (Josh, in the Bennett chat). Rough versions of all of it were made in session 2 (see START HERE)
+### Added later the same night (Josh, in the Bennett chat). All done in session 2 (the voice waits for the Azure account)
 - **A narrator on two videos:** "we need to work on the videos maybe 2 with ai voice narrrator". Read as: put an AI voice on the two videos that exist. Told to Josh: a natural South African accent; samples of a few voices reading the same script FIRST; nothing goes on a video until he picks one; the words stay on screen. Check that the voice may be used in paid ads and whether Meta wants AI voices labelled. Ask before paying for a voice. First scripts (he hasn't approved or changed them):
   - Video 1: "This website paints itself. Tap a colour, and everything changes. What could yours do? We're Tarnfield. We build one-page websites for South African businesses, and we set them up for you. Message us on WhatsApp."
   - Video 2: "Your customer taps a few answers, and the WhatsApp message writes itself. You get a quote request you can actually answer. One-page websites, set up for you, by Tarnfield. Message us on WhatsApp."
@@ -45,34 +49,35 @@ So:
 - **A realistic phone in every ad, pictures and videos:** "let's change the phone-looking thing on the drawings or the advertisements to a real iPhone". Told to him: a realistic iPhone-style phone (thin even edges, metal frame, pill camera cut-out, status bar, side buttons, reflections, proper shadow), without the Apple logo or the word "iPhone". The bright colours behind it stay.
 - **Faults seen while checking the first ads** (not Josh's words): no offer anywhere; the last card of the videos has only the web address, so add "Message us on WhatsApp"; the phone in the tall version of video 1 is small, with a lot of empty colour below (the bottom 35% must stay free of words); the "fresh coat" headline is hard to read where the paint edge cuts through "coat".
 
-## c. What Josh still has to decide
+## c. What Josh still has to decide (the price is decided, see START HERE)
 | Choice | What we know |
 |---|---|
-| **The price of the one-page offer** | Not set. R12 000 was for the Bennett site. Research what South Africans are charged, recommend a price with reasons, and let him decide before any price goes in an ad |
 | Where a tap goes | Suggested: WhatsApp. The others are tarnfieldstudio.com or a Facebook form |
 | Area | Suggested for a first test: Gqeberha and about 40 km around it. "South Africans" may mean he wants it wider |
 | Budget | Suggested for a first test: R100 a day for 14 days, about R1 610 with VAT |
-| Page and accounts | Not known whether Tarnfield has a Facebook Page, an ad account or WhatsApp Business. An ad can't run without a Page |
+| Page and accounts | Not known whether Tarnfield has a Facebook Page, an ad account or WhatsApp Business. An ad can't run without a Page. Ask him (he has a separate chat about it) |
+| Microsoft Azure account | Needed only for Leah's licensed voice on videos 1 and 2 |
 
 Chosen while building, and Josh can change any of it: the trade, the name Paintlark, the look.
 
 ## d. Next steps
-1. Do the missing research in `docs/ADS-RESEARCH.md` (the list at the top). Say which findings are well supported and which are just marketing-blog opinion.
-2. Recommend a price. Josh decides.
-3. Make new ads around the one-page offer, using the tools in section g. Compare them at phone size with strong ads from Meta's Ad Library, criticise them harshly, and redo the weak ones.
-4. Update `ads/text.mjs` (the words) and `ads/SETUP-GUIDE.md` (the plain-language guide, now a first draft).
-5. Show Josh. He asked to see the site demo and the ads. Nothing goes live and no money is spent without his clear yes. Payment details are his to type in.
+1. When Josh has the Azure account: make Leah's clips (START HERE), `npm run ads`, listen, check the timing against the words on screen.
+2. When the Page and ad account are ready: walk Josh through `ads/SETUP-GUIDE.md`. Check every ad in Meta's own preview, for every place, so no words sit under the buttons and the "made-up business" line shows. Switch off Meta's automatic "enhancements".
+3. Look at Meta's Ad Library signed in (country South Africa, "website design"), compare, and redo anything weak.
+4. After 14 days: write down the numbers in the guide and decide with Josh.
 
-**What's already made,** in `ads/final/` (13 files). Open `ads/LOOK-AT-THE-ADS.html` to see them all.
+**What's made,** in `ads/final/` (17 files). Open `ads/LOOK-AT-THE-ADS.html` to see them all.
 | Ad | Kind | Shapes |
 |---|---|---|
-| 1 "This website paints itself." | video, 13.6 s | feed, story and reel |
-| 2 "Your customer taps. The message writes itself." | video, 12.6 s | feed, story and reel |
-| 3 "Does your website need a fresh coat?" | picture | feed, story and reel, square |
-| 4 "Your customers are on their phones." | picture | feed, story and reel, square |
-| 5 "Need a website in PE? Josh from Tarnfield lives here too." | picture, only for an ad set around Port Elizabeth | feed, story and reel, square |
+| 1 "This website paints itself." One slow colour change, then the offer | video, 15 s | feed, story and reel |
+| 2 "Your customer taps. The message writes itself." | video, 15 s | feed, story and reel |
+| 3 "Does your website need a fresh coat?" with the price sticker. A spare: the same idea as 7 | picture | feed, story and reel, square |
+| 4 "Your customers are on their phones." with the price sticker | picture | feed, story and reel, square |
+| 5 "Need a website in PE? Josh from Tarnfield lives here too." with the price sticker. Only for an ad set around PE | picture | feed, story and reel, square |
+| 6 The big pink roller: bakery, gym, salon whip past, "Yours next?", a giant pink roller paints everything, Tarnfield pops out | video, 14.2 s | feed, story and reel |
+| 7 Peel off the old website: an ugly 2009 site cracks, a scraper peels it off, the new site is underneath | video, 14.6 s | feed, story and reel |
 
-None of them mentions a one-page website, setup or a price. Nobody has listened to the sound yet.
+Every video ends on the same card: Tarnfield, "One-page websites, built and set up for you.", the price with its limit, "Message us on WhatsApp" and tarnfieldstudio.com. The bakery (Crumblark), gym (Liftlark) and salon (Curllark) in video 6 are made up, and the video says so. The chat bubble on the WhatsApp button is a plain bubble, not WhatsApp's logo.
 
 ## e. Rules that must stay true
 - Nobody else's name, logo, photos or reviews. Bennett, Kay's and Ferrez stay out (a test checks the site for this). Don't edit or commit anything in the Kay's folder.
@@ -106,13 +111,13 @@ Run these in this folder, after `npm install`.
 | `node render/run.mjs '^room-wide-aloe$' draft` | one quick test picture. Leave off `draft` for the real one |
 | `npm run images`, `npm run build`, `npm run brand` | site pictures, page, share picture. In that order, after rendering |
 | **Ads** | |
-| `npm run ads` | every ad into `ads/final/`, about 3 minutes |
+| `npm run ads` | every ad into `ads/final/`, about 15 minutes |
 | `node ads/make.mjs 3- feed` | one ad in one size (`feed`, `story` or `square`) |
 | `node ads/make.mjs 1- story at=1,4,8` | only check frames at those seconds, into `ads/check/` |
 | `node ads/sheet.mjs 600 a.jpg b.jpg` | puts pictures side by side in `ads/check/sheet.jpg` |
 | `node ads/text.mjs` | checks the words against Meta's lengths, then writes `AD-TEXT.md` and `LOOK-AT-THE-ADS.html` |
 
-- **How the ads are made:** `ads/studio/studio.js` draws every ad on one page, with the real site running inside a phone or laptop. Each ad is one entry in `ADS`; its `seek(t)` draws the moment `t`. `ads/make.mjs` steps through it at 30 frames a second and films it. `ads/sound.mjs` makes the sound from scratch, so there's no music licence to worry about. A new ad needs an entry in `ADS`, its name in `LIST` in `make.mjs`, and its words in `text.mjs`.
+- **How the ads are made:** `ads/studio/studio.js` draws every ad on one page, with the real site running inside a phone or laptop. Each ad is one entry in `ADS`; its `seek(t)` draws the moment `t`. `ads/make.mjs` steps through it at 30 frames a second and films it. `ads/sound.mjs` makes the sound from scratch, so there's no music licence to worry about. The narrator's lines and their times are in `ads/narration.json`; `make.mjs` mixes in `ads/voice/<id>.wav` when all of an ad's clips are there. The phone is drawn by `phone()` in `studio.js` (realistic, no maker's logo or name), the shared last card by `offerEnd()`, the price sticker by `sticker()`, and the made-up bakery, gym and salon sites by `MOCK`. A new ad needs an entry in `ADS`, its name in `LIST` in `make.mjs`, and its words in `text.mjs`.
 - **3D scenes** are in `render/scenes.js`, and the list of pictures in `render/jobs.mjs`. The big originals in `render/out/` aren't in git. The finished ones in `site/img/` are. If furniture in the room changes, all the room pictures and both masks must be rendered again, or the roller's edges won't line up.
 - After a change to the site, run `npm run ads` again so the ads match it.
 
@@ -122,16 +127,16 @@ Run these in this folder, after `npm install`.
 Cloudflare Pages project `paintlark` on Josh's account, `preview` branch only. noindex header and tag, robots.txt blocks all, never cached. The project exists, so never use `--force` again.
 
 ## i. Verification record
-All of this was checked with the OLD pictures. Check again after the new ones are in.
 
 | Date | Check | Result |
 |---|---|---|
-| 5 Dec 2026 | `npx playwright test` on this computer | 86 passed, 30 skipped (checks that only apply with JavaScript on, or only on phones) |
+| 5 Dec 2026 | `npx playwright test` on this computer, with the new pictures and the slower roller | 86 passed, 30 skipped (checks that only apply with JavaScript on, or only on phones) |
 | 5 Dec 2026 | The same tests on the live preview (`BASE_URL=https://preview.paintlark.pages.dev`) | 86 passed, 30 skipped |
-| 5 Dec 2026 | Preview opened signed out | 200, noindex header and tag, robots blocks all, unknown page gives 404, share picture 68 KB, security headers present |
-| 5 Dec 2026 | Secrets scan, before each upload | nothing found |
-| 5 Dec 2026 | Looked at by eye | opening on phone and laptop, all night-mode screens, tablet, 360 px phone, 1920 px screen |
-| 5 Dec 2026 | Ad files (`ffprobe`, `sharp`) | feed 1440 x 1800, story and reel 1440 x 2560, square 1440 x 1440; videos 13.6 s and 12.6 s, H.264, 30 fps, stereo AAC, no edit lists, about -17 LUFS |
+| 5 Dec 2026 | Live preview headers | 200, noindex, no-store, nosniff, X-Frame-Options DENY, Referrer-Policy and Permissions-Policy all present; live `site.js` has the slower roller |
+| 5 Dec 2026 | New pictures by eye | room wide and tall, day and night: no floor line; front door clean; full name on every tin; white words still readable (the contrast test passed) |
+| 5 Dec 2026 | Secrets scan, before each upload and commit | nothing found |
+| 5 Dec 2026 | Ad files (`ffprobe`, `sharp`) | feed 1440 x 1800, story and reel 1440 x 2560, square 1440 x 1440; videos H.264, 30 fps, stereo AAC; lengths 14.97 s (1 and 2), 14.27 s (6), 14.67 s (7), all under 15 s; loudness -16 to -20 LUFS |
+| 5 Dec 2026 | Ads by eye, at phone size, every video in frames and every picture in every shape | fixed on the way: paint edge cutting "coat", price breaking over two lines, sticker covering headlines, oversized chat icon, missing web address on video 7's last card, video 6's first frame blank, video 2's phone covering the "made-up business" line |
 | 5 Dec 2026 | Ad words (`node ads/text.mjs`) | all within Meta's lengths |
 
-Not done: listening to the sound, Meta's own preview of the ads (that needs the ad account), a check on a real phone, and the CIPC name check.
+Not done: Leah's licensed voice (needs Josh's Azure account), Meta's own preview of the ads (needs the ad account), a check on a real phone, Meta's Ad Library (needs a Facebook login), and the CIPC name check. Nobody has listened to the finished sound on a phone yet.

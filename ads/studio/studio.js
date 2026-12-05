@@ -75,6 +75,8 @@ function endAt(end, t, E) {
   show(o.querySelector("h2"), t, E + 0.35); const d = o.querySelector(".deal"), kd = clamp((t - E - 0.8) / 0.45); d.style.opacity = clamp(kd * 4); d.style.transform = `rotate(-2deg) scale(${0.4 + 0.6 * back(kd)})`;
   show(o.querySelector(".wa"), t, E + 1.25); show(o.querySelector("small"), t, E + 1.6);
 }
+// The offer on the picture ads: a tilted price sticker over the corner of the phone or laptop.
+const sticker = (x, y, rot = 5, k = 1) => el(`<div class="sticker" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${k})"><span>One-page website,<br>set up for you</span><b>${PRICE}</b><small>Launch price for our first 10 clients, then ${LATER}. No monthly fees.</small></div>`, root);
 const brand = (x, y, c = "#fff", m = "#fff") => el(`<div class="brand" style="left:${x}px;top:${y}px;color:${c}">${MARK(c, m)}<span>Tarnfield</span></div>`, root);
 
 const ADS = {
@@ -85,7 +87,7 @@ const ADS = {
     const ph = phone(L[0], L[1], L[2], L[3], "/"); tapEl(); const end = offerEnd();
     kicker() || both(`<p class="note" style="bottom:42px;text-align:center">${MADE}</p>`);
     const T = { tap1: 3.6, scroll: 8.3, end: 10.3 }, D = 4.3; // D matches the site's own repaint on a phone: one tap, played out in full
-    return { length: 15, start: "painting", seek(t, act) {
+    return { length: 14.9, start: "painting", seek(t, act) {
       for (const [i, a, b] of [[0, -1, 3.35], [1, 3.4, 8.15], [2, 8.2, 99]]) says[i].forEach(e => show(e, t, a, b));
       if (t < T.tap1) { if (!did("c0")) setColour("aloe"); roll(clamp((t + 0.3) / 2.1)); }
       if (t >= T.tap1 && !did("a")) { act.push({ click: '[data-colour="algoa"]' }); under.style.background = C.aloe; under.style.color = "#fff"; setColour("algoa"); }
@@ -98,12 +100,12 @@ const ADS = {
   // 2. VIDEO: the quote writes itself
   "2-quote-writes-itself": () => {
     setColour("algoa"); under.style.background = C.algoa; under.style.color = "#fff"; roll(1);
-    const L = { story: [70, 566, 590, 1040], feed: [64, 296, 520, 724], square: [56, 60, 500, 800] }[F], B = { story: [480, 744, 530], feed: [500, 620, 520], square: [500, 560, 524] }[F];
+    const L = { story: [70, 566, 590, 1040], feed: [64, 296, 520, 660], square: [56, 60, 500, 800] }[F], B = { story: [480, 744, 530], feed: [500, 620, 520], square: [500, 560, 524] }[F];
     const says = ["Your customer taps.", "The message writes itself.", "You get a quote you can answer."].map(s => both(`<div class="say">${s}</div>`));
     const ph = phone(L[0], L[1], L[2], L[3], "/?colour=algoa#quote"); const bub = el(`<div id="bubble" style="left:${B[0]}px;top:${B[1]}px;width:${B[2]}px"></div>`, root); tapEl();
     kicker() || both(`<p class="note" style="bottom:42px">${MADE}</p>`); const end = offerEnd();
     const steps = [["job", "Outside walls", 1.15], ["size", "The whole house", 2.55], ["suburb", "Walmer", 3.9], ["timing", "As soon as you can", 5.65], ["name", "Thandi", 7.0]], E2 = 10.4; let lines = 0, popAt = -9;
-    return { length: 15, start: "quote", seek(t, act) {
+    return { length: 14.9, start: "quote", seek(t, act) {
       for (const [i, a, b] of [[0, -1, 3.15], [1, 3.2, 7.95], [2, 8.0, 99]]) says[i].forEach(e => show(e, t, a, b));
       const d = ph.f.contentDocument, y0 = top(ph, "#q-job", 130), y1 = top(ph, "#q-timing", 330); go(ph, y0 + io((t - 3.1) / 0.6) * (y1 - y0) * 0.6 + io((t - 4.7) / 0.6) * (y1 - y0) * 0.4);
       for (const [id, v, at] of steps) { const i = d.querySelector("#q-" + id); let want = t >= at ? v : ""; if (i.tagName === "INPUT" && t >= at) want = v.slice(0, Math.ceil((t - at) / 0.075)); if (i.value !== want) { i.value = want; i.dispatchEvent(new Event("input", { bubbles: true })); } }
@@ -116,14 +118,16 @@ const ADS = {
   // 3. PICTURE: a fresh coat
   "3-fresh-coat": () => {
     setColour("aloe");
-    both(`<div class="say" style="font-size:${{ story: 112, feed: 124, square: 108 }[F]}px">Does your website need a fresh coat?</div>`);
-    const w = { story: 900, feed: 900, square: 790 }[F]; laptop((W - w) / 2, { story: 730, feed: 530, square: 388 }[F], w, "/");
+    both(`<div class="say" style="right:${W * 0.36}px;font-size:${{ story: 112, feed: 112, square: 96 }[F]}px">Does your website need a fresh coat?</div>`);
+    const w = { story: 900, feed: 900, square: 790 }[F]; laptop((W - w) / 2, { story: 880, feed: 560, square: 420 }[F], w, "/");
+    ({ story: () => sticker(610, 820), feed: () => sticker(640, 400), square: () => sticker(680, 250, 5, 0.8) })[F]();
     if (!kicker()) { both(`<p class="note" style="bottom:40px;left:${safe.x + 300}px;font-size:21px">${TWO}</p>`); brand(safe.x, H - 96); }
-    return { still: true, start: "mid", run: 560, seek() { roll(F === "story" ? 0.8 : 0.752); } };
+    return { still: true, start: "mid", run: 560, seek() { roll(0.752); } };
   },
   // 4. PICTURE: made for the phone in your customer's hand
   "4-on-their-phone": () => {
-    setColour("fynbos"); roll(1); both(`<div class="say" style="${F === "feed" ? "font-size:100px" : ""}">Your customers are on their phones.<small>So that's where we start.</small></div>`);
+    setColour("fynbos"); roll(1); both(`<div class="say" style="${F === "feed" ? "font-size:100px" : ""}">Your customers are on their phones.<small>So we build for phones first.</small></div>`);
+    ({ story: () => sticker(600, 640), feed: () => sticker(620, 330), square: () => sticker(690, 210, 5, 0.8) })[F]();
     const G = { story: [500, 690], feed: [392, 412], square: [330, 400] }[F], w = G[0], vh = { story: 844, feed: 844, square: 740 }[F], cx = W / 2, sx = { story: 400, feed: 322, square: 316 }[F];
     const ps = [phone(cx - w / 2 - sx, G[1] + 56, w, vh, "/?colour=fynbos#paint", -5), phone(cx - w / 2 + sx, G[1] + 56, w, vh, "/?colour=fynbos#services", 5), phone(cx - w / 2, G[1], w, vh, "/?colour=fynbos")];
     if (!kicker()) { const bar = el(`<div style="position:absolute;left:0;right:0;bottom:0;height:${F === "feed" ? 116 : 104}px;background:var(--c);z-index:3"></div>`, root); const b = brand(safe.x, H - (F === "feed" ? 88 : 80)); b.style.zIndex = 4; const n = el(`<p class="note" style="z-index:4;color:#fff;bottom:${F === "feed" ? 30 : 24}px;left:${safe.x + 320}px;text-align:right">${TWO}</p>`, root); }
@@ -132,7 +136,8 @@ const ADS = {
   // 5. PICTURE: local (only for ads shown around Port Elizabeth)
   "5-local": () => {
     setColour("kingfisher"); roll(1); both(`<div class="say" style="font-size:${{ story: 116, feed: 126, square: 116 }[F]}px">Need a website<br>in PE?<small>Josh from Tarnfield lives here too.</small></div>`);
-    const w = { story: 880, feed: 880, square: 800 }[F]; if (F === "story") phone((W - 660) / 2, 740, 660, 844, "/?colour=kingfisher"); else laptop((W - w) / 2, { feed: 520, square: 400 }[F], w, "/?colour=kingfisher");
+    const w = { story: 880, feed: 880, square: 800 }[F]; if (F === "story") phone((W - 660) / 2, 740, 660, 844, "/?colour=kingfisher"); else laptop((W - w) / 2, { feed: 560, square: 420 }[F], w, "/?colour=kingfisher");
+    ({ story: () => sticker(600, 700), feed: () => sticker(630, 420), square: () => sticker(700, 345, 5, 0.72) })[F]();
     if (!kicker()) { both(`<p class="note" style="bottom:34px;left:${safe.x + 320}px;text-align:right">${TWO}</p>`); brand(safe.x, H - 96); }
     return { still: true, start: "done", run: 4600, seek() {} };
   },
@@ -148,7 +153,7 @@ const ADS = {
     const note = "Sample designs by Tarnfield. These businesses are made up.";
     if (F === "story") [under, coat].forEach(l => el(`<p class="note" style="top:276px">${note}</p>`, l)); else [under, coat].forEach(l => el(`<p class="note" style="bottom:40px;text-align:center">${note}</p>`, l));
     const back = x => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
-    const SEG = [[-0.05, 0.24, -0.8, 0], [1.25, 0.22, 0, 1], [2.45, 0.22, 1, 2], [3.65, 0.3, 2, 3]], P0 = 4.9, PD = 3.0, POP = 7.7;
+    const SEG = [[-0.4, 0.24, -0.8, 0], [1.25, 0.22, 0, 1], [2.45, 0.22, 1, 2], [3.65, 0.3, 2, 3]], P0 = 4.9, PD = 3.0, POP = 7.7;
     const pos = t => { let v = -0.8; for (const [a, d, f, to] of SEG) if (t >= a) v = f + (to - f) * (to === 3 ? back(clamp((t - a) / d)) : io((t - a) / d)); return v; };
     return { length: 14.2, seek(t) {
       const v = pos(t), speed = Math.abs(pos(t + 0.012) - pos(t - 0.012)) / 0.024, i = clamp(Math.round(v), 0, 3);

@@ -1,8 +1,8 @@
 # How to run these ads
 
-**First version.** Made before Josh decided to sell one-page websites plus setup. The next chat does the missing research (see `docs/ADS-RESEARCH.md`), then reworks the ads and this page. Don't run these yet.
+**The offer in every ad:** a one-page website, set up for you. **R2 999 launch price for the first 10 clients, then R3 500.** No monthly fees. The research behind it is in `docs/ADS-RESEARCH.md`.
 
-Written for Josh, in plain words. Checked on 4 and 5 December 2026. Meta changes its screens often, so a button may have a slightly different name by the time you get there.
+Written for Josh, in plain words. Checked on 4 and 5 December 2026, updated the same day for the finished ads. Meta changes its screens often, so a button may have a slightly different name by the time you get there.
 
 Nothing has been published and no money has been spent. You type in the payment details yourself.
 
@@ -15,7 +15,7 @@ Nothing has been published and no money has been spent. You type in the payment 
 | Area | **Port Elizabeth (Gqeberha) and about 40 km around it** |
 | Who sees it | Age 25 to 65, everybody. Let Facebook find the right people |
 | Money | **R100 a day for 14 days.** That's R1 400, plus 15% VAT: **about R1 610** |
-| Ads | All five, in one group |
+| Ads | **1, 2, 6, 7 and 4**, in one group: five different ideas. Add **5** only when the area is around PE. Keep **3** as a spare (it's the same idea as 7) |
 | When to judge it | After 14 days. Don't change anything in the first 7 |
 
 These are suggestions. The budget, the area and where the tap goes are your choice.
@@ -38,6 +38,7 @@ The other two choices:
    - Country **South Africa**, currency **rand**, time zone **Johannesburg**. Get these right the first time: changing the time zone later closes the account and starts a new one.
 5. **A payment method.** Your card, typed in by you.
 6. **A spending limit** on the account (under Billing). Set it to R1 700. Then a mistake can't cost more than that.
+7. **For Leah's voice only: a Microsoft Azure account** (portal.azure.com) with a "Speech" resource on the paid ("Standard") tier. It asks for your card. Our lines cost well under R1. Then tell the chat, and it makes the voice clips and puts them on videos 1 and 2. The free listening samples must not go in the ads.
 
 ## Setting it up, step by step
 
@@ -56,7 +57,8 @@ Go to **adsmanager.facebook.com** and press **Create**.
 - Placements: leave it on **automatic** (Advantage+).
 
 **3. Ads**
-- Make one ad for each of the five. The words are in [AD-TEXT.md](AD-TEXT.md).
+- Make one ad for each one you're running (see the short version). The words are in [AD-TEXT.md](AD-TEXT.md). Open [LOOK-AT-THE-ADS.html](LOOK-AT-THE-ADS.html) to see them all.
+- **Before you upload videos 1 and 2:** if Leah's licensed voice is in by then, use the new files. If not, they work fine with music only.
 - Upload the **feed** file. Then choose "edit placements" and put the **story-reel** file in for Stories and Reels, with the short text.
 - Button: **Send WhatsApp message**.
 - First message: copy it from AD-TEXT.md.
@@ -74,7 +76,7 @@ This matters more than the ad. Try to answer **within an hour** in the day.
 
 Set an automatic greeting in WhatsApp Business:
 
-> Hi, thanks for writing to Tarnfield! I'm Josh. What kind of business do you have, and do you have a website now? If you do, please send me the link. I'll write back as soon as I can.
+> Hi, thanks for writing to Tarnfield! I'm Josh. Our one-page websites are R2 999 for our first 10 clients (then R3 500), set up for you, with no monthly fees. What kind of business do you have, and do you have a website now? If you do, send me the link. I'll write back as soon as I can.
 
 Then send the sample site, and say it's a sample you made for a made-up painter. If they ask whether Paintlark is a client, say no.
 
@@ -93,8 +95,9 @@ Write these down after 14 days:
 
 A simple way to decide:
 
-- **Compare the cost with your price.** Divide what you spent by the websites you sold. If that's a small part of what one website brings in, carry on. The price for the one-page offer isn't set yet.
-- **People write, but nobody is serious:** change the words. Say who it's for, or put the price in the ad.
+- **Compare the cost with your price.** Divide what you spent by the websites you sold. At R2 999 a site, R1 610 of ads pays for itself with one sale. Two or more sales in 14 days is a good start.
+- **Count the launch clients.** After the 10th client at R2 999, the price is R3 500: change it in the ads before they run again.
+- **People write, but nobody is serious:** change the words. Say more clearly who it's for.
 - **People see it, but hardly anyone taps:** switch off the weakest ad and keep the two best.
 - **14 days and nobody real has written:** stop. Don't add money. Change the ad or the area first.
 - **It works:** go up slowly, from R100 to about R120 a day, and wait a week before the next step.

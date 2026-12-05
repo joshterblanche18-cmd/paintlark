@@ -1,36 +1,39 @@
 # The words for each ad
 
-**First version.** Made before Josh decided to sell one-page websites plus setup. The next chat does the missing research (see docs/ADS-RESEARCH.md), then reworks the ads and this page. Don't run these yet.
+**The offer:** a one-page website, set up for you. **R2 999 launch price for our first 10 clients, then R3 500. No monthly fees.** Every picture and video says the limit, so the price is honest. After the 10th client, change the price and remake the ads.
+
+**Videos 1 and 2** get Leah's voice once the licensed clips from Microsoft Azure are in `ads/voice/` (see HANDOFF.md). Until then they have music only. Nothing in them needs the sound: the words are on screen.
+
+Nothing has been published. Josh decides when.
 
 Copy these into Ads Manager. Every line fits Meta's suggested length, so nothing should be cut off.
 
 **Button:** "Send WhatsApp message" when clicks go to WhatsApp. "Learn more" when clicks go to the website.
 
 **First message for WhatsApp** (it's typed in already when somebody taps the ad):
-> Hi! I saw your ad and I'd like to talk about a website for my business.
+> Hi Tarnfield! I saw your ad. I'd like a one-page website for my business.
 
-There's no price in any ad. That's your choice to make.
 
 ## 1. It paints itself
-Video, 14 seconds. Start with this one. It stops the scroll.
+Video, 15 seconds, with Leah's voice once the licensed clips are in. Start with this one. It shows what people buy.
 
 | | |
 |---|---|
-| Main text | Tap a colour and this whole website repaints itself. We design websites like this for local businesses. |
-| Main text for Reels (short) | A website that paints itself. Want one? |
-| Headline | Websites people remember |
-| Description | By a two-person studio |
+| Main text | This website repaints itself when you tap a colour. We build one-page websites like it for R2 999, set up for you. |
+| Main text for Reels (short) | A website that paints itself. R2 999. |
+| Headline | One-page website, R2 999 |
+| Description | Set up for you. No monthly fee |
 | Files | `final/1-paints-itself-feed-4x5.mp4`<br>`final/1-paints-itself-story-reel-9x16.mp4` |
 
 ## 2. The quote writes itself
-Video, 13 seconds. For trades who are tired of one-line messages.
+Video, 15 seconds, with Leah's voice once the licensed clips are in. For trades tired of "Hi, how much?" messages.
 
 | | |
 |---|---|
-| Main text | "Hi, how much?" doesn't tell you much. Our websites ask the right questions, so the message you get has the details. |
-| Main text for Reels (short) | Better quote requests, from your website. |
+| Main text | Your customers tap a few answers and the WhatsApp message writes itself. One-page websites, set up for you, for R2 999. |
+| Main text for Reels (short) | Quote requests that write themselves. |
 | Headline | Get the details first |
-| Description | Quote requests on WhatsApp |
+| Description | One-page website, R2 999 |
 | Files | `final/2-quote-writes-itself-feed-4x5.mp4`<br>`final/2-quote-writes-itself-story-reel-9x16.mp4` |
 
 ## 3. A fresh coat
@@ -38,10 +41,10 @@ Picture. For owners who already have an old website.
 
 | | |
 |---|---|
-| Main text | Is your old website starting to peel? Send us the link and let's talk about a new one. |
-| Main text for Reels (short) | Is your old website starting to peel? |
+| Main text | Is your old website starting to peel? We'll build you a fresh one-page website and set it up, for R2 999. |
+| Main text for Reels (short) | Old website peeling? New one: R2 999. |
 | Headline | Give it a fresh coat |
-| Description | A new look for an old website |
+| Description | One-page website, R2 999 |
 | Files | `final/3-fresh-coat-feed-4x5.jpg`<br>`final/3-fresh-coat-square-1x1.jpg`<br>`final/3-fresh-coat-story-reel-9x16.jpg` |
 
 ## 4. On their phones
@@ -49,10 +52,10 @@ Picture. The plain one. Good for people who don't have a website yet.
 
 | | |
 |---|---|
-| Main text | We design every website for the phone first: quick to read, easy to tap, and one tap to message you. |
-| Main text for Reels (short) | Websites made for the phone first. |
+| Main text | Your customers look you up on their phones. We build one-page websites for phones first, set up for you, for R2 999. |
+| Main text for Reels (short) | Websites made for phones. R2 999. |
 | Headline | Made for phones first |
-| Description | Websites for local businesses |
+| Description | Set up for you. No monthly fee |
 | Files | `final/4-on-their-phone-feed-4x5.jpg`<br>`final/4-on-their-phone-square-1x1.jpg`<br>`final/4-on-their-phone-story-reel-9x16.jpg` |
 
 ## 5. Local
@@ -60,10 +63,32 @@ Picture. ONLY for an ad set shown around Port Elizabeth. Switch it off anywhere 
 
 | | |
 |---|---|
-| Main text | I'm Josh, half of Tarnfield. We design websites for local businesses, and I live in PE. Message me and let's talk. |
-| Main text for Reels (short) | Need a website in PE? Message Josh. |
+| Main text | I'm Josh, half of Tarnfield, and I live in PE. One-page websites for local businesses, set up for you, for R2 999. |
+| Main text for Reels (short) | Need a website in PE? R2 999. |
 | Headline | Your local website people |
 | Description | Based in Port Elizabeth |
 | Files | `final/5-local-feed-4x5.jpg`<br>`final/5-local-square-1x1.jpg`<br>`final/5-local-story-reel-9x16.jpg` |
+
+## 6. The big pink roller
+Video, 14 seconds. The most eye-catching one. Good for people who don't have a website yet.
+
+| | |
+|---|---|
+| Main text | Bakery, gym, salon or something else: we build one-page websites for South African businesses. R2 999, set up for you. |
+| Main text for Reels (short) | Bakeries. Gyms. Salons. Yours next? |
+| Headline | Your one-page website |
+| Description | R2 999 launch price |
+| Files | `final/6-big-roller-feed-4x5.mp4`<br>`final/6-big-roller-story-reel-9x16.mp4` |
+
+## 7. Peel off the old website
+Video, 15 seconds. For owners whose website is old or broken.
+
+| | |
+|---|---|
+| Main text | Website stuck in 2009? We scrape it off and build you a fresh one-page website, set up for you, for R2 999. |
+| Main text for Reels (short) | Website stuck in 2009? Start fresh. |
+| Headline | Start fresh for R2 999 |
+| Description | Set up for you. No monthly fee |
+| Files | `final/7-peel-off-feed-4x5.mp4`<br>`final/7-peel-off-story-reel-9x16.mp4` |
 
 Which file goes where: **feed-4x5** for Facebook and Instagram feeds, **story-reel-9x16** for Stories and Reels, **square-1x1** for any spot that asks for a square.
