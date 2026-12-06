@@ -12,7 +12,7 @@ Hi Cam! This pack hands over **Paintlark**, the sample website we made for the T
 - **Every WhatsApp button goes to Josh's WhatsApp**, with "Hi Josh, I saw the Paintlark sample website. I'd like one like it for my business." So anyone who likes the sample can ask us for one. The quote form sends to Josh too.
 
 ## What the ads sell
-**A one-page website, set up for you. R2 999 launch price for our first 10 clients, then R3 500. No monthly fees.** Josh picked the price on 5 December 2026. Every ad says the "first 10 clients" limit, so the price is honest (no made-up "was" price). After the 10th client the ads need the new price, and Josh can have them remade.
+**A one-page website, set up for you. R2,999 launch price. Offer ends 1 January 2027, then R3,500. No monthly fees.** Josh picked the price and the end date on 5 and 6 December 2026. Every ad shows the end date, so the price is honest (no made-up "was" price). After 1 January the ads need the new price, and Josh can have them remade.
 
 ## What's in the pack
 | File | What it is |

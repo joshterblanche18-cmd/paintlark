@@ -21,7 +21,7 @@ Going back to an older version: on the same page, click **Deployments**, find th
 | The paint colours you can tap | `site/js/config.js` |
 | Words on the site | `site/index.html` |
 | How fast the roller repaints | `site/js/site.js` |
-| The price in the ads (after the 10th client) | `ads/studio/studio.js` and `ads/text.mjs`, then the ads are made again |
+| The price in the ads (after 1 January 2027) | `ads/studio/studio.js` and `ads/text.mjs`, then the ads are made again |
 | The ad words | `ads/text.mjs`, which rewrites AD-TEXT.md |
 | The Facebook cover | `ads/cover/cover.html` |
 

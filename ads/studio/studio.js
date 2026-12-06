@@ -46,8 +46,10 @@ const MOCK = {
   yours: vh => `<div class="mk" style="height:${vh}px;background:#f1f1f1;color:#9a9a9a;font:600 15px 'Instrument Sans';padding:18px 22px"><div style="display:flex;justify-content:space-between"><span style="width:120px;height:26px;border-radius:8px;background:#dcdcdc"></span><span style="width:64px;height:32px;border-radius:99px;background:#dcdcdc"></span></div><div style="margin-top:34px;height:300px;border:4px dashed #c4c4c4;border-radius:26px;display:grid;place-items:center;text-align:center;font:900 34px/1.05 SG;letter-spacing:-1px;color:#a9a9a9">YOUR<br>BUSINESS<br>HERE</div>${[300, 340, 220].map(w => `<div style="margin-top:18px;width:${w}px;height:18px;border-radius:9px;background:#dcdcdc"></div>`).join("")}<div style="margin-top:26px;width:200px;height:52px;border-radius:99px;background:#d2d2d2"></div></div>`,
 };
 // What the offer says. The price goes in only once Josh has chosen it.
-// Josh, 5 December 2026: R2 999 as a launch deal, R3 500 after it. Honest wording (Consumer Protection Act): the deal has a real limit and the later price is stated, not a made-up "was" price.
-const PRICE = "R2 999", LATER = "R3 500", OFFER = "One-page websites, built and set up for you.", DEAL = `<b>${PRICE}</b> launch price<span>For our first 10 clients, then ${LATER}. No monthly fees.</span>`;
+// Josh: R2,999 launch deal, R3,500 after it (5 December 2026). The deal ends 1 January 2027, written as "R2,999" (6 December 2026).
+// Honest wording (Consumer Protection Act): the deal has a real end date and the later price is stated, not a made-up "was" price.
+// After 1 January 2027 the ads must be remade at R3,500 before they run again.
+const PRICE = "R2,999", LATER = "R3,500", ENDS = "1 January 2027", OFFER = "One-page websites, built and set up for you.", DEAL = `<b>${PRICE}</b> launch price<span>Offer ends ${ENDS}, then ${LATER}. No monthly fees.</span>`;
 const WA = `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c5 0 9 3.4 9 7.7s-4 7.7-9 7.7c-1 0-2-.1-2.9-.4L4.5 20.5l1.1-3.8C4 15.3 3 13.1 3 10.7 3 6.4 7 3 12 3Z"/></svg>`; // a plain chat bubble, not WhatsApp's logo
 function laptop(x, y, w, url, vw = 1280, vh = 800) { const iw = w - 36, l = el(`<div class="laptop" style="left:${x}px;top:${y}px;width:${w}px"><div class="lid"><div style="height:${vh * iw / vw}px"></div></div><div class="base"></div></div>`, root); l.f = screen(l.querySelector(".lid > div"), vw, vh, iw, url); return l; }
 const inside = (p, sel) => { const r = p.f.contentDocument.querySelector(sel).getBoundingClientRect(); return [p.x + (r.x + r.width / 2) * p.s, p.y + (r.y + r.height / 2) * p.s]; };
@@ -76,7 +78,7 @@ function endAt(end, t, E) {
   show(o.querySelector(".wa"), t, E + 1.25); show(o.querySelector("small"), t, E + 1.6);
 }
 // The offer on the picture ads: a tilted price sticker over the corner of the phone or laptop.
-const sticker = (x, y, rot = 5, k = 1) => el(`<div class="sticker" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${k})"><span>One-page website,<br>set up for you</span><b>${PRICE}</b><small>Launch price for our first 10 clients, then ${LATER}. No monthly fees.</small></div>`, root);
+const sticker = (x, y, rot = 5, k = 1) => el(`<div class="sticker" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${k})"><span>One-page website,<br>set up for you</span><b>${PRICE}</b><small>Launch price. Offer ends ${ENDS}, then ${LATER}. No monthly fees.</small></div>`, root);
 const brand = (x, y, c = "#fff", m = "#fff") => el(`<div class="brand" style="left:${x}px;top:${y}px;color:${c}">${MARK(c, m)}<span>Tarnfield</span></div>`, root);
 
 const ADS = {
@@ -106,7 +108,7 @@ const ADS = {
     kicker() || both(`<p class="note" style="bottom:42px">${MADE}</p>`); const end = offerEnd();
     const steps = [["job", "Outside walls", 1.15], ["size", "The whole house", 2.55], ["suburb", "Walmer", 3.9], ["timing", "As soon as you can", 5.65], ["name", "Thandi", 7.0]], E2 = 10.4; let lines = 0, popAt = -9;
     return { length: 14.9, start: "quote", seek(t, act) {
-      for (const [i, a, b] of [[0, -1, 3.15], [1, 3.2, 7.95], [2, 8.0, 99]]) says[i].forEach(e => show(e, t, a, b));
+      for (const [i, a, b] of [[0, -1, 3.15], [1, 3.2, 7.55], [2, 7.6, 99]]) says[i].forEach(e => show(e, t, a, b));
       const d = ph.f.contentDocument, y0 = top(ph, "#q-job", 130), y1 = top(ph, "#q-timing", 330); go(ph, y0 + io((t - 3.1) / 0.6) * (y1 - y0) * 0.6 + io((t - 4.7) / 0.6) * (y1 - y0) * 0.4);
       for (const [id, v, at] of steps) { const i = d.querySelector("#q-" + id); let want = t >= at ? v : ""; if (i.tagName === "INPUT" && t >= at) want = v.slice(0, Math.ceil((t - at) / 0.075)); if (i.value !== want) { i.value = want; i.dispatchEvent(new Event("input", { bubbles: true })); } }
       const cur = steps.find(s => t < s[2] + 0.45); if (cur) tapAt(t, cur[2], ph, "#q-" + cur[0]);

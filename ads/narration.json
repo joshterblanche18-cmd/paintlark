@@ -1,17 +1,17 @@
 {
- "voice": "Kokoro-82M, voice af_heart, a little slower and warmed (Apache-2.0 licence: free to use in paid ads). Made 5 December 2026.",
+ "voice": "Kokoro-82M, voice af_heart, a little slower and warmed (Apache-2.0 licence: free to use in paid ads). Made 5 December 2026. Price and end-date lines added 6 December 2026 (Josh).",
  "1-paints-itself": [
   [0.35,"1a","This website paints itself."],
   [3.5,"1b","Tap a colour, and it all changes."],
   [8.3,"1c","What could yours do?"],
-  [9.9,"1d","Tarnfield builds one-page websites, set up for you."],
-  [13.38,"1e","Message us on WhatsApp."]
+  [9.6,"1d","Two thousand, nine hundred and ninety-nine rand."],
+  [12.8,"1e","Offer ends January the first."]
  ],
  "2-quote-writes-itself": [
   [0.4,"2a","Your customer taps a few answers."],
   [3.3,"2b","And the WhatsApp message writes itself."],
-  [7.9,"2c","You get a quote you can actually answer."],
-  [10,"2d","Tarnfield builds one-page websites, set up for you."],
-  [13.38,"2e","Message us on WhatsApp."]
+  [7.6,"2c","You get a quote you can actually answer."],
+  [9.7,"2d","Two thousand, nine hundred and ninety-nine rand."],
+  [12.85,"2e","Offer ends January the first."]
  ]
 }

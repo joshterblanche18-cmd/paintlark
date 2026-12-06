@@ -1,6 +1,6 @@
 # How to run these ads
 
-**The offer in every ad:** a one-page website, set up for you. **R2 999 launch price for the first 10 clients, then R3 500.** No monthly fees. The research behind it is in `docs/ADS-RESEARCH.md`.
+**The offer in every ad:** a one-page website, set up for you. **R2,999 launch price. Offer ends 1 January 2027, then R3,500.** No monthly fees. The research behind it is in `docs/ADS-RESEARCH.md`.
 
 Written for Josh, in plain words. Checked on 4 and 5 December 2026, updated the same day for the finished ads. Meta changes its screens often, so a button may have a slightly different name by the time you get there.
 
@@ -75,7 +75,7 @@ This matters more than the ad. Try to answer **within an hour** in the day.
 
 Set an automatic greeting in WhatsApp Business:
 
-> Hi, thanks for writing to Tarnfield! I'm Josh. Our one-page websites are R2 999 for our first 10 clients (then R3 500), set up for you, with no monthly fees. What kind of business do you have, and do you have a website now? If you do, send me the link. I'll write back as soon as I can.
+> Hi, thanks for writing to Tarnfield! I'm Josh. Our one-page websites are R2,999 until 1 January (then R3,500), set up for you, with no monthly fees. What kind of business do you have, and do you have a website now? If you do, send me the link. I'll write back as soon as I can.
 
 Then send the sample site, and say it's a sample you made for a made-up painter. If they ask whether Paintlark is a client, say no.
 
@@ -94,8 +94,8 @@ Write these down after 14 days:
 
 A simple way to decide:
 
-- **Compare the cost with your price.** Divide what you spent by the websites you sold. At R2 999 a site, R1 610 of ads pays for itself with one sale. Two or more sales in 14 days is a good start.
-- **Count the launch clients.** After the 10th client at R2 999, the price is R3 500: change it in the ads before they run again.
+- **Compare the cost with your price.** Divide what you spent by the websites you sold. At R2,999 a site, R1 610 of ads pays for itself with one sale. Two or more sales in 14 days is a good start.
+- **The offer ends on 1 January 2027.** Stop the ads by then. After that the price is R3,500: remake the ads with it before they run again.
 - **People write, but nobody is serious:** change the words. Say more clearly who it's for.
 - **People see it, but hardly anyone taps:** switch off the weakest ad and keep the two best.
 - **14 days and nobody real has written:** stop. Don't add money. Change the ad or the area first.
@@ -107,7 +107,7 @@ I can't promise a number of messages. I found prices for clicks in South Africa 
 
 - **Facebook can spend more than R100 on a busy day,** and less on a quiet one. Over a week it evens out.
 - **VAT:** Meta adds 15% when your account address is in South Africa.
-- **December is a slow month** for some businesses, and ads cost more around the holidays. Starting in the second week of January is a fair choice too.
+- **December is a slow month** for some businesses, and ads cost more around the holidays. The R2,999 offer ends on 1 January, so the sooner the ads start, the more days they get. 14 days fits if they start by 18 December.
 - **People will copy or comment.** Check the comments on the ads every day and answer them.
 - **Scams:** Meta never asks you on WhatsApp or Messenger to "verify" your ad account. New advertisers get a lot of those messages. Ignore them.
 
