@@ -11,3 +11,6 @@ ads/check/
 ads/rough/
 ads/voice-samples/
 ads/cover/check/
+handover/*.zip
+Paintlark-handover-for-Cam.zip
+.handover-ads/

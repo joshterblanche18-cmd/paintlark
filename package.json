@@ -14,6 +14,7 @@
     "test": "playwright test",
     "scan": "node scripts/scan-secrets.mjs",
     "build:preview": "node scripts/build-preview.mjs",
+    "handover": "node scripts/build-handover.mjs",
     "deploy:preview": "node scripts/scan-secrets.mjs && node scripts/build-preview.mjs && node scripts/scan-secrets.mjs .preview-dist && wrangler pages deploy .preview-dist --project-name paintlark --branch preview --commit-dirty=true"
   },
   "devDependencies": {
