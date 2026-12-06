@@ -16,6 +16,8 @@ Still open:
 
 **Other things Josh asked for in session 2, all done:** the colour-change roller on the site is 3 seconds slower (4.3 s on a phone, 4.7 s on a laptop) so people see the whole change; every video is a little longer, with longer holds, but 15 seconds at most so Stories play it in one go.
 
+**On GitHub** (Josh, 6 December 2026, "add this to github"): private repository https://github.com/joshterblanche18-cmd/paintlark, branch `main` (the local branch is `master` and pushes to it: `git push`). Private because the notes hold prices, plans and Josh's WhatsApp number; make it public only if Josh says so, after taking those out.
+
 **Hand-over pack for Cam** (Josh asked 6 December 2026, "hand it over like we handed over Dan's"): `npm run handover` builds `handover/` (four guides as .md and .pdf, `paintlark-website.zip` = the hidden-from-Google preview build, `tarnfield-ads.zip` = ads/final, the ad words, the setup guide, the research) and `Paintlark-handover-for-Cam.zip` (about 33 MB) for Josh to send. Built like the Ferrez Guiding pack. Cam puts the site in Tarnfield's Cloudflare as `paintlark-sample`, optionally at paintlark.tarnfieldstudio.com (tarnfieldstudio.com's DNS is on Cloudflare). The zips aren't in git; run the command again after any change. Tested 6 December 2026: the unzipped site passed all 86 tests, and every file the ads page links to is in the ads zip.
 
 ## a. Where things stand
