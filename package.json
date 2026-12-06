@@ -9,6 +9,7 @@
     "brand": "node scripts/brand.mjs",
     "render": "bash render/all.sh",
     "ads": "node ads/make.mjs",
+    "ads:30": "node ads/combo.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs 4694",
     "test": "playwright test",

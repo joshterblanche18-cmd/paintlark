@@ -11,7 +11,7 @@ Everything is in **tarnfield-ads.zip**. Unzip it, then open **LOOK-AT-THE-ADS.ht
 | **final/** | The ad files. **feed-4x5** for Facebook and Instagram feeds, **story-reel-9x16** for Stories and Reels, **square-1x1** where a square is asked for. |
 | **final/tarnfield-facebook-cover.png** | The cover photo for the Tarnfield Facebook Page. |
 
-## The seven ads
+## The eight ads
 | Ad | Kind | Best for |
 |---|---|---|
 | 1. It paints itself | Video, 15 s, with a voice | **Start with this one.** It shows what people buy. |
@@ -21,6 +21,7 @@ Everything is in **tarnfield-ads.zip**. Unzip it, then open **LOOK-AT-THE-ADS.ht
 | 5. Local | Picture | **Only** for ads shown around Port Elizabeth (it says "Need a website in PE?"). |
 | 6. The big pink roller | Video, 14 s | The most eye-catching. Bakery, gym and salon sites whip past (all made up, and the video says so). |
 | 7. Peel off the old website | Video, 15 s | Owners whose website is old or broken. |
+| 8. The whole story | Video, 32 s, with a voice | Paintlark and Tarnfield explained in one go: videos 1, 2 and 6 joined. The longer ad. |
 
 The suggestion in SETUP-GUIDE.md: run **1, 2, 6, 7 and 4** together, add **5** around PE, keep **3** spare. **R100 a day for 14 days** (about R1 610 with VAT), clicks going to **WhatsApp**, Gqeberha plus 40 km. Those are suggestions: the budget and the area are yours and Josh's to decide.
 

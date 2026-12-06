@@ -15,7 +15,7 @@ Nothing has been published and no money has been spent. You type in the payment 
 | Area | **Port Elizabeth (Gqeberha) and about 40 km around it** |
 | Who sees it | Age 25 to 65, everybody. Let Facebook find the right people |
 | Money | **R100 a day for 14 days.** That's R1 400, plus 15% VAT: **about R1 610** |
-| Ads | **1, 2, 6, 7 and 4**, in one group: five different ideas. Add **5** only when the area is around PE. Keep **3** as a spare (it's the same idea as 7) |
+| Ads | **1, 2, 6, 7 and 4**, in one group: five different ideas. **8** is the 30-second one that explains everything: run it next to them, or on its own. Add **5** only when the area is around PE. Keep **3** as a spare (it's the same idea as 7) |
 | When to judge it | After 14 days. Don't change anything in the first 7 |
 
 These are suggestions. The budget, the area and where the tap goes are your choice.

@@ -27,7 +27,7 @@ Josh runs Tarnfield (tarnfieldstudio.com), a two-person web design studio (Josh 
 |---|---|
 | **Sample website** for Paintlark, a made-up painting company | **Built, tested and live** at https://preview.paintlark.pages.dev, hidden from Google, with the fixed pictures |
 | **Ad-making tools** (`ads/`) | **Working** |
-| **Finished ads** | Seven ads in `ads/final/`, all selling the one-page offer with the price, with the realistic phone. Videos 1 and 2 have a calm woman's voice (Kokoro, licensed for ads) |
+| **Finished ads** | Eight ads in `ads/final/` (number 8 is the 30-second one), all selling the one-page offer with the price, with the realistic phone. Videos 1 and 2 have a calm woman's voice (Kokoro, licensed for ads) |
 | **Facebook cover** | `ads/final/tarnfield-facebook-cover.png` (1640x720, Josh asked 5 December 2026): Tarnfield, "Websites and apps that bring in work.", websites, online bookings, online shops, apps and tools, Port Elizabeth and tarnfieldstudio.com, in the colours of tarnfieldstudio.com. Edit `ads/cover/cover.html`, then `node ads/cover/make.mjs` (it also writes phone and computer crops to `ads/cover/check/`). Words stay in the middle because phones cut the sides and computers the top and bottom; the bottom-left corner stays empty for the profile picture. No price on it, so it needn't change when the offer ends |
 | **Research** | Done, see `docs/ADS-RESEARCH.md`. Josh chose the price. Meta's Ad Library needs a Facebook login, so it wasn't looked at |
 | **Publishing** | Nothing is published, no ad account was opened, no money was spent |
@@ -81,6 +81,7 @@ Chosen while building, and Josh can change any of it: the trade, the name Paintl
 | 5 "Need a website in PE? Josh from Tarnfield lives here too." with the price sticker. Only for an ad set around PE | picture | feed, story and reel, square |
 | 6 The big pink roller: bakery, gym, salon whip past, "Yours next?", a giant pink roller paints everything, Tarnfield pops out | video, 14.2 s | feed, story and reel |
 | 7 Peel off the old website: an ugly 2009 site cracks, a scraper peels it off, the new site is underneath | video, 14.6 s | feed, story and reel |
+| 8 The whole story (Josh, 6 December 2026: "one video that explains this website and explains Tarnfield … like a 30-second video"): videos 1, 2 and 6 joined with one voice over all of it, "Meet Paintlark. A sample website, made by Tarnfield." … "We're Tarnfield. We build websites like this for South African businesses." … price and end date. Made by `npm run ads:30` (`ads/combo.mjs`) from the finished videos, so run `npm run ads` first after any change. Josh plans to run it next to one Higgsfield video | video, 32 s | feed, story and reel |
 
 Every video ends on the same card: Tarnfield, "One-page websites, built and set up for you.", the price with its limit, "Message us on WhatsApp" and tarnfieldstudio.com. The bakery (Crumblark), gym (Liftlark) and salon (Curllark) in video 6 are made up, and the video says so. The chat bubble on the WhatsApp button is a plain bubble, not WhatsApp's logo.
 

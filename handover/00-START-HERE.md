@@ -20,7 +20,7 @@ Hi Cam! This pack hands over **Paintlark**, the sample website we made for the T
 | **00-START-HERE** | This page. |
 | **paintlark-website.zip** | The whole sample website, ready to upload to Cloudflare. Don't unzip or change it. |
 | **01-PUT-IT-LIVE** | How to put the site in Tarnfield's own Cloudflare account, about 10 minutes. Optional: give it the address **paintlark.tarnfieldstudio.com**. |
-| **tarnfield-ads.zip** | The seven finished ads (pictures and videos), the words for each, the Facebook cover photo and the step-by-step setup guide. |
+| **tarnfield-ads.zip** | The eight finished ads (pictures and videos), the words for each, the Facebook cover photo and the step-by-step setup guide. |
 | **02-THE-ADS** | What each ad is, which file goes where, and the rules. |
 | **03-CHANGING-IT-LATER** | Changing the site or the ads later, and putting up a new version. |
 

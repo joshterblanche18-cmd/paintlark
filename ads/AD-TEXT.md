@@ -91,4 +91,15 @@ Video, 15 seconds. For owners whose website is old or broken.
 | Description | Set up for you. No monthly fee |
 | Files | `final/7-peel-off-feed-4x5.mp4`<br>`final/7-peel-off-story-reel-9x16.mp4` |
 
+## 8. The whole story (30 seconds)
+Video, 32 seconds, with a woman's voice. Videos 1, 2 and 6 joined, with one voice: what the site does, who Tarnfield is, the price. The longer ad, next to the short ones.
+
+| | |
+|---|---|
+| Main text | Tap a colour and this website repaints itself. We're Tarnfield: one-page websites for SA businesses, R2,999, set up for you. |
+| Main text for Reels (short) | Meet Paintlark. Then meet Tarnfield. |
+| Headline | One-page website, R2,999 |
+| Description | Offer ends 1 January 2027 |
+| Files | `final/8-the-whole-story-feed-4x5.mp4`<br>`final/8-the-whole-story-story-reel-9x16.mp4` |
+
 Which file goes where: **feed-4x5** for Facebook and Instagram feeds, **story-reel-9x16** for Stories and Reels, **square-1x1** for any spot that asks for a square.

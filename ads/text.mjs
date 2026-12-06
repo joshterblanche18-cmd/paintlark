@@ -28,7 +28,10 @@ export const ADS = [
     reels: "Bakeries. Gyms. Salons. Yours next?", headline: "Your one-page website", description: "R2,999 launch price" },
   { id: "7-peel-off", name: "Peel off the old website", kind: "Video, 15 seconds", use: "For owners whose website is old or broken.",
     main: "Website stuck in 2009? We scrape it off and build you a fresh one-page website, set up for you, for R2,999.",
-    reels: "Website stuck in 2009? Start fresh.", headline: "Start fresh for R2,999", description: "Set up for you. No monthly fee" }
+    reels: "Website stuck in 2009? Start fresh.", headline: "Start fresh for R2,999", description: "Set up for you. No monthly fee" },
+  { id: "8-the-whole-story", name: "The whole story (30 seconds)", kind: "Video, 32 seconds, with a woman's voice", use: "Videos 1, 2 and 6 joined, with one voice: what the site does, who Tarnfield is, the price. The longer ad, next to the short ones.",
+    main: "Tap a colour and this website repaints itself. We're Tarnfield: one-page websites for SA businesses, R2,999, set up for you.",
+    reels: "Meet Paintlark. Then meet Tarnfield.", headline: "One-page website, R2,999", description: "Offer ends 1 January 2027" }
 ];
 
 const bad = ADS.flatMap(a => Object.entries(MAX).filter(([k, m]) => a[k].length > m).map(([k, m]) => `${a.id} ${k}: ${a[k].length} of ${m}`));
